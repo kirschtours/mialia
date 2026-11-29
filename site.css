@@ -1462,3 +1462,12 @@ footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-strok
   .hero::after { background: linear-gradient(180deg, rgba(255, 255, 255, .25) 0%, rgba(255, 255, 255, .82) 22%, rgba(255, 255, 255, .9) 50%, rgba(255, 255, 255, .96) 100%); }
   .p770-hero::after { background: linear-gradient(180deg, rgba(255, 255, 255, .25) 0%, rgba(255, 255, 255, .85) 35%, rgba(255, 255, 255, .95) 100%); }
 }
+
+/* ---- שלושת העיגולים של הלוגו (טיסות · חופשות · עסקים) משמאל ללוגו בראש האתר (29.11.2026, אושר אחרי דוגמה) ----
+   התמונה נחתכה מקובץ הלוגו המקורי (assets/cats-strip.png). בנייד אין מקום גם ל"דברו איתי" - כפתור הוואטסאפ הצף נשאר */
+.brand::after { content: ""; flex: none; width: 200px; height: 52px; margin-inline-start: 6px; padding-inline-start: 14px; border-inline-start: 1px solid rgba(212, 172, 110, .6); background: url(img/cats-strip.png) center / contain no-repeat content-box; }
+.top.solid .brand::after { height: 46px; }
+@media (max-width: 1440px) and (min-width: 901px) { .brand::after, .top.solid .brand::after { width: 150px; height: 40px; padding-inline-start: 10px; } .top nav { gap: clamp(10px, 1.1vw, 18px); letter-spacing: .02em; } .top .wrap { gap: 12px; } }
+@media (max-width: 900px) { .brand::after, .top.solid .brand::after { width: 165px; height: 44px; padding-inline-start: 10px; margin-inline-start: 4px; } }
+@media (max-width: 600px) { .top .wrap > .btn-line { display: none; } }
+@media (max-width: 360px) { .brand::after, .top.solid .brand::after { width: 130px; height: 36px; } }
