@@ -1540,3 +1540,27 @@ footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-strok
 .book .wa-alt, .book .why, .book .perks, .book .perks li, .book .perks span, .book .share, .book a:not(.btn) { color: var(--night-2); }
 .book .perks li, .book .why { border-color: rgba(31, 54, 92, .12); }
 .book .fresh770 { color: var(--muted); }
+
+/* ---- דפי הדילים באותו סגנון (בקשה מ-29.11.2026: "גם בדפים של הדילים אותו דבר") ---- */
+/* ראש דף הדיל: תמונת המלון עם שכבה בהירה בלבנדר, טקסט נייבי - במקום השכבה הכהה */
+.deal-hero { background: var(--lav-t); color: var(--night); }
+.deal-hero::after { background: linear-gradient(to left, rgba(255, 255, 255, .95) 0%, rgba(238, 235, 244, .85) 42%, rgba(238, 235, 244, .3) 72%, rgba(255, 255, 255, 0) 100%), linear-gradient(180deg, rgba(255, 255, 255, .5) 0%, transparent 25%, transparent 70%, rgba(255, 255, 255, .9) 100%); }
+.deal-hero .crumbs { color: var(--muted); }
+.deal-hero h1 { color: var(--night); }
+.deal-hero h1 small { color: var(--gold-lo); }
+.deal-hero .meta { color: var(--night-2); }
+.deal-hero .meta .score { color: var(--night); }
+.deal-hero .meta .stars { color: var(--gold-deep); }
+@media (max-width: 760px) { .deal-hero::after { background: linear-gradient(180deg, rgba(255, 255, 255, .2) 0%, rgba(238, 235, 244, .55) 35%, rgba(255, 255, 255, .93) 62%, rgba(255, 255, 255, .97) 100%); } }
+/* פס ההזמנה הצף בתחתית הטלפון */
+.mobile-book { background: rgba(255, 255, 255, .97); color: var(--night); border-top: 3px solid var(--lav); box-shadow: 0 -8px 24px rgba(31, 54, 92, .08); }
+.mobile-book * { color: var(--night); }
+.mobile-book small, .mobile-book .per { color: var(--muted); }
+/* כרטיס "המדריך שלי" */
+.guide-link { background: var(--lav-t); color: var(--night); border: 1px solid var(--lav); }
+.guide-link:hover { background: var(--lav); }
+.guide-link small { color: var(--gold-lo); }
+.guide-link span { color: var(--night-2); }
+.guide-link em { color: var(--gold-deep); }
+.dates { border-top-color: var(--lav); }
+.date.best::before { background: var(--lav); width: 4px; border-radius: 4px; }
