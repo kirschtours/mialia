@@ -1472,13 +1472,17 @@ footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-strok
 @media (max-width: 600px) { .top .wrap > .btn-line { display: none; } }
 @media (max-width: 360px) { .brand::after, .top.solid .brand::after { width: 130px; height: 36px; } }
 
-/* ---- הודעה קופצת: התקנת האפליקציה (assets/pwa/install.js, 29.11.2026) ---- */
-#app-pop { position: fixed; z-index: 90; inset-inline: 12px; bottom: 14px; max-width: 460px; margin-inline: auto; display: flex; align-items: center; gap: 12px; padding: 14px 16px 14px 14px; background: #fff; color: var(--night); border: 1px solid var(--line-soft); border-inline-start: 6px solid var(--gold); border-radius: 20px; box-shadow: 0 18px 50px rgba(31, 54, 92, .22); transform: translateY(140%); opacity: 0; transition: transform .45s var(--ease), opacity .45s; font-family: var(--sans); }
+/* ---- הודעה קופצת: התקנת האפליקציה (assets/pwa/install.js, 29.11.2026; סודר מחדש אחרי צילום של חיים: "המלל לא מסודר") ----
+   שורה עליונה: אייקון + כותרת + שורת הסבר. מתחת: כפתור ברוחב מלא. הכותרת לא נשברת באמצע */
+#app-pop { position: fixed; z-index: 90; inset-inline: 12px; bottom: 14px; max-width: 420px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 14px; background: #fff; color: var(--night); border: 1px solid var(--line-soft); border-top: 4px solid var(--gold); border-radius: 20px; box-shadow: 0 18px 50px rgba(31, 54, 92, .22); transform: translateY(140%); opacity: 0; transition: transform .45s var(--ease), opacity .45s; font-family: var(--sans); text-align: right; direction: rtl; }
 #app-pop.on { transform: none; opacity: 1; }
-#app-pop img { width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--line-soft); flex: none; }
-#app-pop .t { flex: 1; min-width: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
-#app-pop .t > b { display: block; font-size: 16px; font-weight: 600; color: var(--night); margin-bottom: 2px; }
-#app-pop .t span b { color: var(--night); font-weight: 600; }
+#app-pop .row { display: flex; align-items: center; gap: 12px; padding-inline-end: 22px; }
+#app-pop img { width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--line-soft); flex: none; }
+#app-pop .t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+#app-pop .t > b { font-size: 17px; line-height: 1.25; font-weight: 600; color: var(--night); white-space: nowrap; }
+#app-pop .t > b bdi { font-family: var(--wordmark); font-weight: 700; }
+#app-pop .t span { font-size: 14px; line-height: 1.45; color: var(--muted); }
+#app-pop .t span b { color: var(--night); font-weight: 600; white-space: nowrap; }
 #app-pop svg { width: 16px; height: 16px; vertical-align: -3px; fill: none; stroke: #2f7bf6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#app-pop .go { flex: none; font: 500 15px var(--sans); padding: 11px 18px; border-radius: 999px; background: var(--night); color: #fff; border: 2px solid var(--gold); cursor: pointer; }
-#app-pop .x { position: absolute; top: 4px; inset-inline-end: 8px; background: none; border: 0; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px; }
+#app-pop .go { width: 100%; font: 500 16px var(--sans); padding: 12px 18px; border-radius: 999px; background: var(--night); color: #fff; border: 2px solid var(--gold); cursor: pointer; }
+#app-pop .x { position: absolute; top: 8px; inset-inline-end: 10px; background: none; border: 0; font-size: 24px; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px; }

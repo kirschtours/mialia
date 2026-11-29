@@ -23,12 +23,12 @@
     var el = document.createElement('div');
     el.id = 'app-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'התקנת האפליקציה של MiaLia');
     el.innerHTML = '<button class="x" type="button" aria-label="סגירה">×</button>' +
-      '<img src="' + base + 'img/pwa/icon-192.png" alt="" width="56" height="56">' +
-      '<div class="t"><b>האפליקציה של MiaLia</b><span>' + (deferred ? 'הדילים והטיסות ל-770 בלחיצה אחת מהמסך של הטלפון' :
-        'לחצו על <svg viewBox="0 0 24 24" aria-label="שיתוף"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> בתחתית המסך, ואז על <b>"הוסף למסך הבית"</b>') + '</span></div>' +
-      (deferred ? '<button class="go" type="button">להתקנה</button>' : '');
+      '<div class="row"><img src="' + base + 'img/pwa/icon-192.png" alt="" width="52" height="52">' +
+      '<div class="t"><b>האפליקציה של <bdi>MiaLia</bdi></b><span>' + (deferred ? 'דילים וטיסות ל-770 ישר מהמסך של הטלפון' :
+        'לחצו על <svg viewBox="0 0 24 24" aria-label="שיתוף"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> שיתוף בתחתית המסך, ואז <b>"הוסף למסך הבית"</b>') + '</span></div></div>' +
+      (deferred ? '<button class="go" type="button">להתקנת האפליקציה</button>' : '');
     document.body.appendChild(el);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('on'); }); });
+    setTimeout(function () { el.classList.add('on'); }, 40);
     el.querySelector('.x').onclick = function () { close(true); };
     var go = el.querySelector('.go');
     if (go) go.onclick = function () {
