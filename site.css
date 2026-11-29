@@ -1409,3 +1409,11 @@ footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-strok
 .s770-res .sr:nth-child(3n+1) { border-inline-end-color: var(--sand); }
 .s770-res .sr:nth-child(3n+2) { border-inline-end-color: var(--lav); }
 .s770-res .pr { color: var(--night); }
+
+/* באג 29.11.2026: במסך נמוך (למשל 610x700) כפתור "לדילים של היום" עלה על פס המספרים (hero-foot יושב מוחלט בתחתית).
+   כאן ההירו גדל לפי התוכן, והפס בא אחרי התוכן ולא מעליו */
+.hero { height: auto; min-height: 100svh; flex-direction: column; align-items: stretch; padding-top: 96px; }
+.hero > .wrap { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; padding: 28px 0 36px; }
+.hero-foot { position: relative; z-index: 2; margin-top: auto; }
+/* בנייד ה-ב"ה במרכז עלה על המילה MiaLia - עובר לפינה */
+@media (max-width: 600px) { .top::before { left: 10px; transform: none; top: 1px; font-size: 10px; } }
