@@ -1614,3 +1614,24 @@ body, button, input, select, textarea { font-family: var(--sans); }
 /* המילה MiaLia (מסך הפתיחה, 770 ליד הלוגו) - גם היא בפונט של MiaLia, שהאותיות הלטיניות שלו הן של הלוגו (29.11.2026) */
 :root { --wordmark: 'MiaLia', 'Comfortaa', 'Rubik', sans-serif; }
 .intro .mark, .brand .b770-num, #app-pop .t > b bdi { font-family: var(--wordmark); font-weight: 400; }
+
+/* ---- ריווח בדף 770 בנייד (בקשה מ-30.11.2026: "משהו לא מסתדר בריווח") ---- */
+@media (max-width: 600px) {
+  /* פחות אוויר בין הסקשנים, כותרות שנכנסות בשתי שורות, ורווח קבוע בין הקו הזהב לתוכן */
+  .section { padding-top: 52px; padding-bottom: 52px; }
+  .section h2 { font-size: clamp(28px, 8.2vw, 34px); line-height: 1.2; margin-bottom: 26px; }
+  .section h2::after { margin-top: 14px; }
+  .p770-hero, .hero { margin-bottom: 0; }
+  /* כרטיס טיסה בחיפוש: הכל ברוחב מלא - תאריכים, טיסה, ואז המחיר והכפתור (במקום עמודה צרה ליד המחיר) */
+  .s770-res .sr { grid-template-columns: 1fr; grid-template-areas: "w" "f" "pr" "b"; row-gap: 10px; padding: 16px 18px; }
+  .s770-res .sr .w b { display: block; margin-bottom: 4px; }
+  .s770-res .sr .w span { display: block; }
+  .s770-res .sr .pr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; text-align: start; justify-content: flex-start; padding-top: 10px; border-top: 1px dashed rgba(31, 54, 92, .15); }
+  .s770-res .sr .pr small { display: inline-block; margin: 0; }
+}
+/* כפתור התפריט (☰) לא נמעך; בדף 770 בטלפון העיגולים קטנים קצת כדי לפנות מקום ל-770 */
+.top .menu-btn { flex: none; min-width: 40px; }
+@media (max-width: 600px) {
+  .brand:has(.b770-num)::after { width: 128px; height: 36px; padding-inline-start: 8px; }
+  .brand .b770-num { font-size: 21px; }
+}
