@@ -1593,3 +1593,11 @@ footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-strok
 }
 .gmore::after { order: 9; margin-inline-start: auto; font-size: 18px; color: var(--night); }
 .gmore:hover, .gmore:focus-visible, .gmore:active { background-color: var(--lav-hi); color: var(--night); }
+
+/* ===== הפונט של MiaLia (29.11.2026, הקובץ "MiaLia-Combined.ttf" מתיקיית העיצובים) =====
+   עברית, אנגלית וספרות בפונט אחד, כמו "סוכנות נסיעות" בלוגו. משקל אחד (400); הדגשות נבנות ממנו.
+   סימנים שאין בו (חצים, כוכבים, נקודה אמצעית) נופלים אוטומטית ל-Rubik */
+@font-face { font-family: 'MiaLia'; src: url(fonts/mialia-combined.woff2) format('woff2'), url(fonts/mialia-combined.ttf) format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root { --display: 'MiaLia', 'Rubik', Arial, sans-serif; --sans: 'MiaLia', 'Rubik', Arial, sans-serif; }
+body, button, input, select, textarea { font-family: var(--sans); }
+.hero p, .section-head p { font-weight: 400; }
