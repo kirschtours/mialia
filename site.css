@@ -1601,3 +1601,12 @@ footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-strok
 :root { --display: 'MiaLia', 'Rubik', Arial, sans-serif; --sans: 'MiaLia', 'Rubik', Arial, sans-serif; }
 body, button, input, select, textarea { font-family: var(--sans); }
 .hero p, .section-head p { font-weight: 400; }
+
+/* "דברו איתי" בראש האתר לא נמעך (בקשה מ-29.11.2026, אחרי מעבר לפונט הרחב של MiaLia): הכפתור שומר על רוחבו,
+   והתפריט מצטופף במקומו במסכים בינוניים */
+.top .wrap > .btn-line { flex: none; white-space: nowrap; padding-inline: 20px; }
+@media (min-width: 901px) and (max-width: 1700px) {
+  .top nav { gap: clamp(8px, 1vw, 18px); letter-spacing: 0; font-size: 13.5px; }
+  .brand::after, .top.solid .brand::after { width: 140px; height: 38px; padding-inline-start: 10px; margin-inline-start: 2px; }
+  .top .wrap { gap: 10px; }
+}
