@@ -1610,3 +1610,7 @@ body, button, input, select, textarea { font-family: var(--sans); }
   .brand::after, .top.solid .brand::after { width: 140px; height: 38px; padding-inline-start: 10px; margin-inline-start: 2px; }
   .top .wrap { gap: 10px; }
 }
+
+/* המילה MiaLia (מסך הפתיחה, 770 ליד הלוגו) - גם היא בפונט של MiaLia, שהאותיות הלטיניות שלו הן של הלוגו (29.11.2026) */
+:root { --wordmark: 'MiaLia', 'Comfortaa', 'Rubik', sans-serif; }
+.intro .mark, .brand .b770-num, #app-pop .t > b bdi { font-family: var(--wordmark); font-weight: 400; }
