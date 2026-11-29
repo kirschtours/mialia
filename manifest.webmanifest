@@ -1,0 +1,21 @@
+{
+  "name": "MiaLia - סוכנות נסיעות",
+  "short_name": "MiaLia",
+  "description": "סוכנות שחושבת על כל הפרטים - דילים, חופשות וטיסות ל-770",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./?utm_source=app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f365c",
+  "icons": [
+    { "src": "img/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "הדילים של היום", "url": "./#deals" },
+    { "name": "טיסות ל-770", "url": "./770/" }
+  ]
+}
