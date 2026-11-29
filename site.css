@@ -1417,3 +1417,32 @@ footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-strok
 .hero-foot { position: relative; z-index: 2; margin-top: auto; }
 /* בנייד ה-ב"ה במרכז עלה על המילה MiaLia - עובר לפינה */
 @media (max-width: 600px) { .top::before { left: 10px; transform: none; top: 1px; font-size: 10px; } }
+
+/* "נשארו X מקומות במחיר הזה" בשורת התאריך בדף הדיל (29.11.2026) */
+.date .seats-left { grid-column: 1 / -1; justify-self: start; margin-top: 6px; font-size: 13px; font-weight: 600; color: #8a1c3a; background: #fbe3ea; border-radius: 999px; padding: 3px 12px; }
+
+/* ---- 770 בסגנון הלוגו (29.11.2026, "תעדכן גם את 770 - הקו המרכזי") ---- */
+/* ראש הדף: התמונה של 770 נשארת חדה בצד אחד, והטקסט על לבן נקי בצד השני - בלי ערפל על כל התמונה */
+.p770-hero { background: var(--sky-t); }
+.p770-hero::after { background: linear-gradient(to left, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .9) 34%, rgba(231, 240, 246, .45) 58%, rgba(255, 255, 255, 0) 78%); }
+.p770-hero .eyebrow { background: #fff; color: var(--night); border: 1px solid var(--sky); }
+.p770-hero h1 { color: var(--night); }
+.p770-hero h1 small { color: var(--muted); }
+.p770-hero::before { content: ""; position: absolute; z-index: 1; inset-inline-start: 0; inset-inline-end: 0; bottom: 0; height: 6px; background: linear-gradient(to left, var(--sky) 0 33.3%, var(--sand) 33.3% 66.6%, var(--lav) 66.6%); }
+@media (max-width: 760px) { .p770-hero::after { background: linear-gradient(180deg, rgba(255, 255, 255, .35) 0%, rgba(255, 255, 255, .88) 42%, rgba(255, 255, 255, .97) 100%); } }
+/* ESTA: כרטיס בהיר בשלושת צבעי העיגולים במקום הקופסה הכחולה-צהובה המקורית */
+.esta770 { background: var(--tri-grad); color: var(--night); border: 1px solid var(--line-soft); border-radius: 24px; border-inline-end: 16px solid var(--sky); box-shadow: 0 12px 30px rgba(31, 54, 92, .06); }
+.esta770 b { color: var(--night); font-weight: 600; }
+.esta770 p { color: var(--muted); opacity: 1; }
+.esta770 .btn { background: var(--night); color: #fff; border: 2px solid var(--gold); }
+/* "מי אני" בלי תמונה של שירה: הלוגו העגול על רקע שלושת העיגולים */
+.about .pic .img { background: var(--tri-grad); display: flex; align-items: center; justify-content: center; border-radius: 24px; }
+.about .pic .img img { width: 78%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 50%; box-shadow: 0 18px 40px rgba(31, 54, 92, .14); transform: none !important; }
+.about .pic::before { border-radius: 28px; }
+.about .badge { background: var(--night); border: 3px solid var(--gold); color: #fff; }
+.about .badge b { color: var(--gold-hi); font-family: var(--wordmark); font-weight: 700; }
+/* בסוף הדף: אין עדיין קבוצה, אז הוואטסאפ לשירה הוא הכפתור */
+.join770 .wa-alt { display: inline-flex; align-items: center; margin: 8px 0 0; padding: 14px 30px; border-radius: 999px; background: var(--night); color: #fff; border: 2px solid var(--gold); text-decoration: none; font-weight: 500; }
+.join770 .wa-alt:hover { background: var(--night-2); }
+/* דף מועד: קופסת ההזמנה הכהה - נייבי הלוגו עם מסגרת זהב */
+.p770-event .side .box, .p770-event .book { border-radius: 22px; }
