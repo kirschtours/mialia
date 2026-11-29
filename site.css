@@ -1486,3 +1486,57 @@ footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-strok
 #app-pop svg { width: 16px; height: 16px; vertical-align: -3px; fill: none; stroke: #2f7bf6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #app-pop .go { width: 100%; font: 500 16px var(--sans); padding: 12px 18px; border-radius: 999px; background: var(--night); color: #fff; border: 2px solid var(--gold); cursor: pointer; }
 #app-pop .x { position: absolute; top: 8px; inset-inline-end: 10px; background: none; border: 0; font-size: 24px; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px; }
+
+/* ===== 29.11.2026 (ערב) - חיים: "כפתור כרטיס טיסה בצבע של אחד מ-3 האלמנטים" + "האתר צריך לפנות יותר לצבע הנשי" =====
+   הצבע המוביל: לבנדר (#D8D3E5, עיגול "עסקים" בלוגו), ולידו החול (#F0D9B6). הנייבי והזהב נשארים לטקסט, לקווים ולפוטר.
+   הכל עדיין מתוך הלוגו בלבד. */
+:root { --lav-hi: #cdc6df; } /* לבנדר במעבר עכבר */
+::selection { background: var(--lav); color: var(--night); }
+
+/* הכפתור הראשי: כרטיס טיסה בלבנדר - חריצים בצדדים, קו מקווקו ומטוס */
+.btn-gold, .esta770 .btn, .join770 .wa-alt, #app-pop .go {
+  background: linear-gradient(rgba(31, 54, 92, .32) 50%, transparent 0) left 56px top 0 / 2px 8px repeat-y, var(--lav);
+  color: var(--night); border: 0; border-radius: 14px; font: 600 15px var(--sans); letter-spacing: .04em;
+  display: inline-flex; align-items: center; justify-content: center; gap: 14px; padding: 15px 26px 15px 22px;
+  box-shadow: 0 8px 22px rgba(120, 108, 160, .22); text-decoration: none;
+  -webkit-mask: radial-gradient(circle 8px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 8px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+.btn-gold::before { background: var(--lav-hi); }
+.btn-gold:hover, .esta770 .btn:hover, .join770 .wa-alt:hover, #app-pop .go:hover { color: var(--night); background-color: var(--lav-hi); }
+.btn-gold::after, .esta770 .btn::after, .join770 .wa-alt::after, #app-pop .go::after { content: ""; flex: none; order: 9; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f365c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 13l8-2 5-7h2l-2 8 5 1 2-2h1l-1 4 1 4h-1l-2-2-5 1 2 8h-2l-5-7-8-2z'/%3E%3C/svg%3E") center / contain no-repeat; transform: scaleX(-1); }
+#app-pop .go { display: flex; }
+/* כפתור משני: לבן עם מסגרת לבנדר */
+.btn-line { border: 2px solid var(--lav); color: var(--night); }
+.btn-line::before { background: var(--lav-t); }
+.btn-dark { background: var(--sand); }
+.atag, .fopen { background: var(--lav); color: var(--night); }
+
+/* נגיעות נשיות: לבנדר וחול במקום התכלת והנייבי */
+.hero { background: var(--lav-t); }
+.eyebrow, .hero .eyebrow, .p770-hero .eyebrow { background: rgba(255, 255, 255, .92); border: 1px solid var(--lav); color: var(--night); }
+.kicker b { background: var(--lav); }
+.section:nth-of-type(3n+1) .kicker b { background: var(--sand); }
+.section:nth-of-type(3n+2) .kicker b { background: var(--lav); }
+.step b { background: var(--lav); }
+.step:nth-child(2) b { background: var(--sand); }
+.step:nth-child(3) b { background: var(--sky); }
+.tag.drop { background: var(--lav); color: var(--night); }
+.f770 .chip[aria-pressed="true"], .chip[aria-pressed="true"] { background: var(--lav); border-color: var(--lav); color: var(--night); }
+.cal770 .cgo.live { background: var(--lav); border-color: var(--lav); color: var(--night); }
+.e770 { --mc: var(--lav); }
+.e770:nth-of-type(5n+2) { --mc: var(--sand); }
+.e770:nth-of-type(5n+3) { --mc: var(--sky); }
+.s770-res .sr { border-inline-end-color: var(--lav); }
+.s770-res .sr:nth-child(3n+1) { border-inline-end-color: var(--sand); }
+.s770-res .sr:nth-child(3n+2) { border-inline-end-color: var(--lav); }
+.esta770 { border-inline-end-color: var(--lav); }
+/* קופסת ההזמנה בדף דיל ובדף מועד: לבנדר בהיר במקום נייבי */
+.book { background: var(--lav-t); color: var(--night); border: 2px solid var(--lav); }
+.book::before { border-color: rgba(212, 172, 110, .45); }
+.book .from { color: var(--gold-lo); }
+.book .per, .book .fine { color: var(--muted); }
+.book .was { color: #a33; }
+.book .wa-alt, .book .why, .book .perks, .book .perks li, .book .perks span, .book .share, .book a:not(.btn) { color: var(--night-2); }
+.book .perks li, .book .why { border-color: rgba(31, 54, 92, .12); }
+.book .fresh770 { color: var(--muted); }
