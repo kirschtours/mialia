@@ -1298,16 +1298,19 @@ body { background: #fff; color: var(--ink); font-weight: 400; }
 /* ---- כותרת האתר: לבן, הסמל ליד MiaLia בגופן של הלוגו ---- */
 .top, .top.solid, .legal-page .top, .book-page .top { background: rgba(255, 255, 255, .96); backdrop-filter: blur(14px); color: var(--night); border-bottom: 1px solid var(--line-soft); }
 .top::before { content: "ב״ה"; position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--night); opacity: .7; }
-.brand { position: relative; padding-inline-start: 56px; min-height: 40px; justify-content: center; }
-.brand::before { content: ""; position: absolute; inset-inline-start: 0; top: 50%; width: 48px; height: 34px; transform: translateY(-50%); background: url(img/brand-mark.png) center / contain no-repeat; }
-.brand b { font: 700 26px var(--wordmark); letter-spacing: 0; color: var(--night); direction: ltr; }
-.brand small { letter-spacing: .06em; font-size: 12px; font-weight: 400; color: var(--night-2); }
-.brand .b770-num { color: var(--gold-deep); }
+/* הלוגו בראש האתר כמקשה אחת, כמו בקובץ של הלוגו: גלובוס + MiaLia + "סוכנות נסיעות" (בקשה מ-29.11.2026).
+   הטקסט שבתוך הקישור נשאר לקוראי מסך ומוסתר; בדף 770 רק המספר 770 מוצג בזהב ליד הלוגו */
+.brand { position: relative; flex-direction: row; align-items: center; gap: 10px; min-height: 0; }
+.brand::before { content: ""; flex: none; width: 76px; height: 70px; background: url(img/logo-header.png) center / contain no-repeat; transition: width .5s var(--ease), height .5s var(--ease); }
+.top.solid .brand::before { width: 62px; height: 57px; }
+.brand b { font-size: 0; letter-spacing: 0; color: transparent; direction: ltr; }
+.brand small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.brand .b770-num { font: 700 28px/1 var(--wordmark); color: var(--gold-deep); }
 .top nav a { opacity: 1; color: var(--night); }
 .top nav a::after { height: 2px; background: var(--gold); }
 @media (max-width: 900px) {
   .top nav, .top.menu-open { background: rgba(255, 255, 255, .99); }
-  .brand { padding-inline-start: 46px; } .brand::before { width: 40px; height: 28px; } .brand b { font-size: 22px; }
+  .brand::before, .top.solid .brand::before { width: 62px; height: 57px; } .brand .b770-num { font-size: 24px; }
 }
 
 /* ---- כפתורים: נייבי הלוגו עם מסגרת זהב; משני - בצבעי העיגולים ---- */
