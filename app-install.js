@@ -20,6 +20,7 @@
   }
   function show() {
     if (shown || (!deferred && !isSafari)) return; shown = true;
+    try { sessionStorage.setItem('mialia-pop-shown', '1'); } catch (e) {}
     var el = document.createElement('div');
     el.id = 'app-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'התקנת האפליקציה של MiaLia');
     el.innerHTML = '<button class="x" type="button" aria-label="סגירה">×</button>' +
@@ -39,4 +40,38 @@
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; setTimeout(show, 6000); });
   window.addEventListener('appinstalled', function () { close(true); });
   if (isSafari) setTimeout(show, 6000);
+})();
+
+/* MiaLia - הודעה קופצת להצטרפות לקבוצת הוואטסאפ (30.11.2026, בקשה של חיים).
+   אחרי 30 שניות בדף. בדפי 770: קבוצת הטיסות ל-770, בשאר האתר: קבוצת הדילים.
+   לא מופיע: באותו ביקור שבו כבר קפצה הודעת האפליקציה, 7 ימים אחרי סגירה, ואף פעם אחרי לחיצה על הצטרפות. */
+(function () {
+  var GROUP = 'https://chat.whatsapp.com/GENZyyvFH9IEVMsGT6AS9o', GROUP_770 = 'https://chat.whatsapp.com/EBtLvtipy3rFgtoO1DtwrC';
+  var KEY = 'mialia-group-dismissed', JOINED = 'mialia-group-joined';
+  var base = document.currentScript && document.currentScript.dataset.base || './';
+  var is770 = /\/770(\/|$)/.test(location.pathname);
+  try {
+    if (localStorage.getItem(JOINED)) return;
+    var t = +localStorage.getItem(KEY); if (t && Date.now() - t < 7 * 864e5) return;
+  } catch (e) {}
+  function close(remember) {
+    var el = document.getElementById('grp-pop'); if (el) { el.classList.remove('on'); setTimeout(function () { el.remove(); }, 400); }
+    if (remember) try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+  }
+  function show() {
+    try { if (sessionStorage.getItem('mialia-pop-shown')) return; sessionStorage.setItem('mialia-pop-shown', '1'); } catch (e) {}
+    if (document.getElementById('app-pop')) return;
+    var el = document.createElement('div');
+    el.id = 'grp-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'הצטרפות לקבוצת הוואטסאפ');
+    el.innerHTML = '<button class="x" type="button" aria-label="סגירה">×</button>' +
+      '<div class="row"><img src="' + base + 'img/pwa/icon-192.png" alt="" width="52" height="52">' +
+      '<div class="t"><b>' + (is770 ? 'קבוצת הטיסות ל-770' : 'הקבוצה השקטה של <bdi>MiaLia</bdi>') + '</b><span>' +
+      (is770 ? 'הטיסות המשתלמות ביותר לניו יורק, לכל המועדים, ישר לנייד.' : 'רק דילים, בלי רעש. כל דיל חדש מגיע לנייד ברגע שהוא יוצא.') + '</span></div></div>' +
+      '<a class="go" href="' + (is770 ? GROUP_770 : GROUP) + '" target="_blank" rel="noopener" data-ev="קבוצה">להצטרפות לקבוצה בוואטסאפ</a>';
+    document.body.appendChild(el);
+    setTimeout(function () { el.classList.add('on'); }, 40);
+    el.querySelector('.x').onclick = function () { close(true); };
+    el.querySelector('.go').onclick = function () { try { localStorage.setItem(JOINED, '1'); } catch (e) {} close(false); };
+  }
+  setTimeout(show, 30000);
 })();

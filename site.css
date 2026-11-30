@@ -1474,18 +1474,18 @@ footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-strok
 
 /* ---- הודעה קופצת: התקנת האפליקציה (assets/pwa/install.js, 29.11.2026; סודר מחדש אחרי צילום של חיים: "המלל לא מסודר") ----
    שורה עליונה: אייקון + כותרת + שורת הסבר. מתחת: כפתור ברוחב מלא. הכותרת לא נשברת באמצע */
-#app-pop { position: fixed; z-index: 90; inset-inline: 12px; bottom: 14px; max-width: 420px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 14px; background: #fff; color: var(--night); border: 1px solid var(--line-soft); border-top: 4px solid var(--gold); border-radius: 20px; box-shadow: 0 18px 50px rgba(31, 54, 92, .22); transform: translateY(140%); opacity: 0; transition: transform .45s var(--ease), opacity .45s; font-family: var(--sans); text-align: right; direction: rtl; }
-#app-pop.on { transform: none; opacity: 1; }
-#app-pop .row { display: flex; align-items: center; gap: 12px; padding-inline-end: 22px; }
-#app-pop img { width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--line-soft); flex: none; }
-#app-pop .t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-#app-pop .t > b { font-size: 17px; line-height: 1.25; font-weight: 600; color: var(--night); white-space: nowrap; }
-#app-pop .t > b bdi { font-family: var(--wordmark); font-weight: 700; }
-#app-pop .t span { font-size: 14px; line-height: 1.45; color: var(--muted); }
-#app-pop .t span b { color: var(--night); font-weight: 600; white-space: nowrap; }
-#app-pop svg { width: 16px; height: 16px; vertical-align: -3px; fill: none; stroke: #2f7bf6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#app-pop .go { width: 100%; font: 500 16px var(--sans); padding: 12px 18px; border-radius: 999px; background: var(--night); color: #fff; border: 2px solid var(--gold); cursor: pointer; }
-#app-pop .x { position: absolute; top: 8px; inset-inline-end: 10px; background: none; border: 0; font-size: 24px; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px; }
+#app-pop, #grp-pop { position: fixed; z-index: 90; inset-inline: 12px; bottom: 14px; max-width: 420px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 14px; background: #fff; color: var(--night); border: 1px solid var(--line-soft); border-top: 4px solid var(--gold); border-radius: 20px; box-shadow: 0 18px 50px rgba(31, 54, 92, .22); transform: translateY(140%); opacity: 0; transition: transform .45s var(--ease), opacity .45s; font-family: var(--sans); text-align: right; direction: rtl; }
+#app-pop.on, #grp-pop.on { transform: none; opacity: 1; }
+#app-pop .row, #grp-pop .row { display: flex; align-items: center; gap: 12px; padding-inline-end: 22px; }
+#app-pop img, #grp-pop img { width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--line-soft); flex: none; }
+#app-pop .t, #grp-pop .t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+#app-pop .t > b, #grp-pop .t > b { font-size: 17px; line-height: 1.25; font-weight: 600; color: var(--night); white-space: nowrap; }
+#app-pop .t > b bdi, #grp-pop .t > b bdi { font-family: var(--wordmark); font-weight: 700; }
+#app-pop .t span, #grp-pop .t span { font-size: 14px; line-height: 1.45; color: var(--muted); }
+#app-pop .t span b, #grp-pop .t span b { color: var(--night); font-weight: 600; white-space: nowrap; }
+#app-pop svg, #grp-pop svg { width: 16px; height: 16px; vertical-align: -3px; fill: none; stroke: #2f7bf6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#app-pop .go, #grp-pop .go { width: 100%; font: 500 16px var(--sans); padding: 12px 18px; border-radius: 999px; background: var(--night); color: #fff; border: 2px solid var(--gold); cursor: pointer; }
+#app-pop .x, #grp-pop .x { position: absolute; top: 8px; inset-inline-end: 10px; background: none; border: 0; font-size: 24px; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px; }
 
 /* ===== 29.11.2026 (ערב) - חיים: "כפתור כרטיס טיסה בצבע של אחד מ-3 האלמנטים" + "האתר צריך לפנות יותר לצבע הנשי" =====
    הצבע המוביל: לבנדר (#D8D3E5, עיגול "עסקים" בלוגו), ולידו החול (#F0D9B6). הנייבי והזהב נשארים לטקסט, לקווים ולפוטר.
@@ -1494,7 +1494,7 @@ footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-strok
 ::selection { background: var(--lav); color: var(--night); }
 
 /* הכפתור הראשי: כרטיס טיסה בלבנדר - חריצים בצדדים, קו מקווקו ומטוס */
-.btn-gold, .esta770 .btn, .join770 .wa-alt, #app-pop .go {
+.btn-gold, .esta770 .btn, .join770 .wa-alt, #app-pop .go, #grp-pop .go {
   background: linear-gradient(rgba(31, 54, 92, .32) 50%, transparent 0) left 56px top 0 / 2px 8px repeat-y, var(--lav);
   color: var(--night); border: 0; border-radius: 14px; font: 600 15px var(--sans); letter-spacing: .04em;
   display: inline-flex; align-items: center; justify-content: center; gap: 14px; padding: 15px 26px 15px 22px;
@@ -1503,9 +1503,9 @@ footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-strok
   mask: radial-gradient(circle 8px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
 }
 .btn-gold::before { background: var(--lav-hi); }
-.btn-gold:hover, .esta770 .btn:hover, .join770 .wa-alt:hover, #app-pop .go:hover { color: var(--night); background-color: var(--lav-hi); }
-.btn-gold::after, .esta770 .btn::after, .join770 .wa-alt::after, #app-pop .go::after { content: ""; flex: none; order: 9; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f365c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 13l8-2 5-7h2l-2 8 5 1 2-2h1l-1 4 1 4h-1l-2-2-5 1 2 8h-2l-5-7-8-2z'/%3E%3C/svg%3E") center / contain no-repeat; transform: scaleX(-1); }
-#app-pop .go { display: flex; }
+.btn-gold:hover, .esta770 .btn:hover, .join770 .wa-alt:hover, #app-pop .go:hover, #grp-pop .go:hover { color: var(--night); background-color: var(--lav-hi); }
+.btn-gold::after, .esta770 .btn::after, .join770 .wa-alt::after, #app-pop .go::after, #grp-pop .go::after { content: ""; flex: none; order: 9; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f365c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 13l8-2 5-7h2l-2 8 5 1 2-2h1l-1 4 1 4h-1l-2-2-5 1 2 8h-2l-5-7-8-2z'/%3E%3C/svg%3E") center / contain no-repeat; transform: scaleX(-1); }
+#app-pop .go, #grp-pop .go { display: flex; }
 /* כפתור משני: לבן עם מסגרת לבנדר */
 .btn-line { border: 2px solid var(--lav); color: var(--night); }
 .btn-line::before { background: var(--lav-t); }
@@ -1613,7 +1613,7 @@ body, button, input, select, textarea { font-family: var(--sans); }
 
 /* המילה MiaLia (מסך הפתיחה, 770 ליד הלוגו) - גם היא בפונט של MiaLia, שהאותיות הלטיניות שלו הן של הלוגו (29.11.2026) */
 :root { --wordmark: 'MiaLia', 'Comfortaa', 'Rubik', sans-serif; }
-.intro .mark, .brand .b770-num, #app-pop .t > b bdi { font-family: var(--wordmark); font-weight: 400; }
+.intro .mark, .brand .b770-num, #app-pop .t > b bdi, #grp-pop .t > b bdi { font-family: var(--wordmark); font-weight: 400; }
 
 /* ---- ריווח בדף 770 בנייד (בקשה מ-30.11.2026: "משהו לא מסתדר בריווח") ---- */
 @media (max-width: 600px) {
@@ -1635,3 +1635,8 @@ body, button, input, select, textarea { font-family: var(--sans); }
   .brand:has(.b770-num)::after { width: 128px; height: 36px; padding-inline-start: 8px; }
   .brand .b770-num { font-size: 21px; }
 }
+
+/* ---- הודעה קופצת: הצטרפות לקבוצת הוואטסאפ (assets/pwa/install.js, 30.11.2026) - אותו עיצוב כמו הודעת האפליקציה; הכפתור בשורה אחת ---- */
+#grp-pop .go { white-space: nowrap; letter-spacing: 0; padding-inline: 18px; }
+/* במחשב: בפינה השמאלית, מעל כפתור הנגישות, ולא באמצע המסך מעל הכפתורים */
+@media (min-width: 900px) { #grp-pop { inset-inline: auto 24px; bottom: 88px; margin: 0; width: 380px; } }
