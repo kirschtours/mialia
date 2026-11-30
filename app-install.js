@@ -25,7 +25,7 @@
     el.id = 'app-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'התקנת האפליקציה של MiaLia');
     el.innerHTML = '<button class="x" type="button" aria-label="סגירה">×</button>' +
       '<div class="row"><img src="' + base + 'img/pwa/icon-192.png" alt="" width="52" height="52">' +
-      '<div class="t"><b>האפליקציה של <bdi>MiaLia</bdi></b><span>' + (deferred ? 'דילים וטיסות ל-770 ישר מהמסך של הטלפון' :
+      '<div class="t"><b>האפליקציה של <bdi>MiaLia</bdi></b><span>' + (deferred ? 'חופשות בחו"ל וטיסות ל-770, ישר מהמסך של הטלפון' :
         'לחצו על <svg viewBox="0 0 24 24" aria-label="שיתוף"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> שיתוף בתחתית המסך, ואז <b>"הוסף למסך הבית"</b>') + '</span></div></div>' +
       (deferred ? '<button class="go" type="button">להתקנת האפליקציה</button>' : '');
     document.body.appendChild(el);
