@@ -1297,7 +1297,7 @@ body { background: #fff; color: var(--ink); font-weight: 400; }
 
 /* ---- כותרת האתר: לבן, הסמל ליד MiaLia בגופן של הלוגו ---- */
 .top, .top.solid, .legal-page .top, .book-page .top { background: rgba(255, 255, 255, .96); backdrop-filter: blur(14px); color: var(--night); border-bottom: 1px solid var(--line-soft); }
-.top::before { content: "ב״ה"; position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--night); opacity: .7; }
+.top::before { content: "ב״ה"; position: absolute; top: 2px; right: 14px; left: auto; transform: none; font-size: 11px; color: var(--night); opacity: .7; }
 /* הלוגו בראש האתר כמקשה אחת, כמו בקובץ של הלוגו: גלובוס + MiaLia + "סוכנות נסיעות" (בקשה מ-29.11.2026).
    הטקסט שבתוך הקישור נשאר לקוראי מסך ומוסתר; בדף 770 רק המספר 770 מוצג בזהב ליד הלוגו */
 .brand { position: relative; flex-direction: row; align-items: center; gap: 10px; min-height: 0; }
@@ -1385,7 +1385,7 @@ body { background: #fff; color: var(--ink); font-weight: 400; }
 
 /* ---- פוטר: נייבי הלוגו עם קו זהב ---- */
 footer { background: var(--night); color: rgba(255, 255, 255, .8); border-top: 4px solid var(--gold); }
-footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-stroke: 1.5px rgba(230, 198, 140, .6); letter-spacing: 0; }
+footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-stroke: 0; color: rgba(230, 198, 140, .55); letter-spacing: 0; } /* חיים 30.11: בלי כתב חלול */
 
 /* ---- 770: כל מועד כרטיס טיסה עם "זנב" באחד מצבעי הלוגו ---- */
 .p770-hero { color: var(--night); }
@@ -1419,7 +1419,7 @@ footer .big { font-family: var(--wordmark); font-weight: 700; -webkit-text-strok
 .hero > .wrap { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; padding: 28px 0 36px; }
 .hero-foot { position: relative; z-index: 2; margin-top: auto; }
 /* בנייד ה-ב"ה במרכז עלה על המילה MiaLia - עובר לפינה */
-@media (max-width: 600px) { .top::before { left: 10px; transform: none; top: 1px; font-size: 10px; } }
+@media (max-width: 600px) { .top::before { right: 6px; left: auto; transform: none; top: 0; font-size: 10px; } .top .brand { margin-top: 9px; } } /* ב"ה בימין, הלוגו יורד קצת כדי לא לעלות עליו (30.11) */
 
 /* "נשארו X מקומות במחיר הזה" בשורת התאריך בדף הדיל (29.11.2026) */
 .date .seats-left { grid-column: 1 / -1; justify-self: start; margin-top: 6px; font-size: 13px; font-weight: 600; color: #8a1c3a; background: #fbe3ea; border-radius: 999px; padding: 3px 12px; }
@@ -1640,3 +1640,28 @@ body, button, input, select, textarea { font-family: var(--sans); }
 #grp-pop .go { white-space: nowrap; letter-spacing: 0; padding-inline: 18px; }
 /* במחשב: בפינה השמאלית, מעל כפתור הנגישות, ולא באמצע המסך מעל הכפתורים */
 @media (min-width: 900px) { #grp-pop { inset-inline: auto 24px; bottom: 88px; margin: 0; width: 380px; } }
+
+/* ---- חיפוש חופשי באתר (30.11.2026, בקשה של חיים). הכפתור והחלון נבנים ב-app-install.js, הנתונים ב-search.json ---- */
+.search-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-inline-start: auto; background: transparent; border: 0; color: inherit; cursor: pointer; border-radius: 50%; }
+.search-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.search-btn:hover { background: rgba(31, 54, 92, .06); }
+#site-search { position: fixed; inset: 0; z-index: 200; background: rgba(31, 54, 92, .45); display: flex; justify-content: center; align-items: flex-start; padding: 70px 16px 16px; opacity: 0; transition: opacity .25s; }
+#site-search.on { opacity: 1; }
+#site-search .box { width: 100%; max-width: 620px; background: #fff; border-radius: 22px; box-shadow: 0 24px 60px rgba(31, 54, 92, .25); overflow: hidden; display: flex; flex-direction: column; max-height: calc(100vh - 100px); }
+#site-search .bar { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #ece7f3; }
+#site-search .bar svg { width: 20px; height: 20px; flex: none; fill: none; stroke: #1f365c; stroke-width: 2; stroke-linecap: round; opacity: .6; }
+#site-search input { flex: 1; border: 0; outline: 0; font: 500 18px/1.4 Rubik, system-ui, sans-serif; color: #1f365c; background: transparent; min-width: 0; }
+#site-search .x { border: 0; background: #f3f0f8; color: #1f365c; width: 34px; height: 34px; border-radius: 50%; font-size: 20px; cursor: pointer; flex: none; }
+#site-search ul { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
+#site-search li a { display: block; padding: 11px 14px; border-radius: 14px; text-decoration: none; color: #1f365c; }
+#site-search li a:hover, #site-search li a:focus { background: #f6f3fa; outline: 0; }
+#site-search li b { display: block; font-weight: 600; font-size: 16px; }
+#site-search li span { display: block; font-size: 13px; opacity: .7; margin-top: 2px; }
+#site-search li em { font-style: normal; font-size: 11px; font-weight: 600; background: #d8d3e5; color: #1f365c; border-radius: 999px; padding: 1px 9px; margin-inline-end: 6px; vertical-align: 2px; }
+#site-search .empty { padding: 18px; color: #1f365c; opacity: .75; font-size: 15px; }
+#site-search .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px 18px; }
+#site-search .chips button { border: 1px solid #d8d3e5; background: #fff; color: #1f365c; border-radius: 999px; padding: 6px 14px; font: 500 14px Rubik, system-ui, sans-serif; cursor: pointer; }
+/* הציטוטים המתחלפים */
+.quote blockquote.q-fade { opacity: 0 !important; transition: opacity .6s; }
+.quote blockquote { transition: opacity .6s; }
+#site-search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
