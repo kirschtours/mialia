@@ -1674,3 +1674,12 @@ body, button, input, select, textarea { font-family: var(--sans); }
 .top .wrap > .brand::after { margin-inline-start: 0; margin-inline-end: 6px; padding-inline-start: 0; padding-inline-end: 14px; border-inline-start: 0; border-inline-end: 1px solid rgba(212, 172, 110, .6); }
 @media (max-width: 1440px) { .top .wrap > .brand::after { padding-inline-end: 10px; } }
 @media (max-width: 900px) { .top .wrap > .brand::after { margin-inline-end: 4px; } }
+
+/* ---- 4 דילים בשורה במחשב (1.12.2026, לבקשת הבעלים): אזור הדילים רחב יותר במסך גדול ---- */
+@media (min-width: 1280px) {
+  #deals > .wrap { width: min(1640px, 100% - 64px); }
+  .results .grid { grid-template-columns: repeat(3, 1fr); gap: 48px 24px; }
+}
+@media (min-width: 1560px) {
+  .results .grid { grid-template-columns: repeat(4, 1fr); }
+}
