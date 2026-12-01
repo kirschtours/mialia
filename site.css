@@ -1665,3 +1665,12 @@ body, button, input, select, textarea { font-family: var(--sans); }
 .quote blockquote.q-fade { opacity: 0 !important; transition: opacity .6s; }
 .quote blockquote { transition: opacity .6s; }
 #site-search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+
+/* ---- שורת הכותרת הפוכה (30.11.2026, לבקשת הבעלים): התפריט והחיפוש בימין, הלוגו בשמאל, ב"ה לבד בפינה הימנית ----
+   הלוגו בקצה השמאלי והעיגולים לידו פנימה; הפס הזהוב עובר לצד השני של העיגולים */
+.top .wrap > .menu-btn { order: -2; }
+.top .wrap > .search-btn { order: -1; margin-inline-start: 0; }
+.top .wrap > .brand { order: 9; margin-inline-start: auto; flex-direction: row-reverse; margin-top: 0; }
+.top .wrap > .brand::after { margin-inline-start: 0; margin-inline-end: 6px; padding-inline-start: 0; padding-inline-end: 14px; border-inline-start: 0; border-inline-end: 1px solid rgba(212, 172, 110, .6); }
+@media (max-width: 1440px) { .top .wrap > .brand::after { padding-inline-end: 10px; } }
+@media (max-width: 900px) { .top .wrap > .brand::after { margin-inline-end: 4px; } }
