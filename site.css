@@ -1695,3 +1695,12 @@ body, button, input, select, textarea { font-family: var(--sans); }
   .results .card .dest { letter-spacing: .1em; gap: 8px; white-space: nowrap; }
   .results .card .dest .pub { letter-spacing: .04em; }
 }
+
+/* 1.12.2026 חיים: המעבר בין הלשוניות (חבילות נופש / כשרות) צריך להיות ברור יותר.
+   הלשונית הפעילה = רקע לבנדר, טקסט נייבי מודגש, פס זהב עבה. הלא-פעילה דהויה. */
+.tabs { gap: 8px; border-bottom: 2px solid var(--line-soft); }
+.tabs [role=tab] { border-radius: 14px 14px 0 0; border-bottom-width: 4px; margin-bottom: -2px; color: #8a93a8; opacity: .75; transition: color .25s, border-color .25s, background-color .25s, opacity .25s; }
+.tabs [role=tab] small { color: #8a93a8; }
+.tabs [role=tab][aria-selected=true] { background: var(--lav-t); color: var(--night); font-weight: 600; opacity: 1; border-bottom-color: var(--gold); box-shadow: inset 0 0 0 1px var(--lav); }
+.tabs [role=tab][aria-selected=true] small { color: var(--night); }
+.tabs [role=tab]:not([aria-selected=true]):hover { opacity: 1; color: var(--night); background: #f6f4fa; }
