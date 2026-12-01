@@ -367,7 +367,7 @@
       opts(sf.r, all.filter(function (x) { return !sf.o.value || x.o === sf.o.value; }).map(function (x) { return x.r; }).filter(uniq).sort(), sf.r.value);
     };
     var row = function (x, name) {
-      var msg = 'היי שירה, ראיתי באתר טיסה ל-770 ל' + name + ': ' + x.when + ', ' + x.air + ' ' + (x.d ? 'ישירה' : 'עם עצירה') + ', הלוך ' + x.od + ' חזור ' + x.bd + ', ' + '$' + x.p.toLocaleString('en-US') + ' לאדם. אפשר לבדוק בשבילי?';
+      var msg = 'היי שמואל ושירה, ראיתי באתר טיסה ל-770 ל' + name + ': ' + x.when + ', ' + x.air + ' ' + (x.d ? 'ישירה' : 'עם עצירה') + ', הלוך ' + x.od + ' חזור ' + x.bd + ', ' + '$' + x.p.toLocaleString('en-US') + ' לאדם. אפשר לבדוק בשבילי?';
       var seats = x.s && Date.now() - Date.parse(x.c) < 48 * 36e5 ? '<small class="seat">נשארו ' + x.s + ' מקומות</small>' : '';
       return '<div class="sr"><div class="w"><b>' + x.when + '</b> <span>' + x.days + ' · ' + esc(x.heb) + ' · ' + x.n + ' לילות</span></div>'
         + '<div class="f"><b>' + esc(x.air) + '</b> · ' + (x.d ? 'ישירה' : 'עצירה ב' + esc(x.via)) + ' · ' + x.ap + (x.bag ? ' · מזוודה' : '')
@@ -382,7 +382,7 @@
       box.innerHTML = list.length
         ? '<p class="cnt">' + list.length + ' טיסות ל' + esc(mo.name) + (up ? ' · ' + up : '') + '</p>' + list.slice(0, more ? 99 : SHOW).map(function (x) { return row(x, mo.name); }).join('')
           + (list.length > SHOW && !more ? '<button type="button" class="btn btn-line s770-more">עוד ' + (list.length - SHOW) + ' טיסות</button>' : '')
-        : '<p class="cnt">אין טיסה שמתאימה לבחירה הזו. <a href="#ask">שלחו לי ואבדוק</a> - יש תאריכים שלא מופיעים כאן.</p>';
+        : '<p class="cnt">אין טיסה שמתאימה לבחירה הזו. <a href="#ask">שלחו לנו ונבדוק</a> - יש תאריכים שלא מופיעים כאן.</p>';
       var b = box.querySelector('.s770-more'); if (b) b.addEventListener('click', function () { more = true; draw(); });
     };
     sf.addEventListener('change', function (e) {
@@ -622,7 +622,7 @@
     var item = null;
     var waMsg = function () {
       var t = item ? (item.title || item.dest + ' - ' + item.hotel) : '';
-      return 'https://wa.me/' + form.dataset.phone + '?text=' + encodeURIComponent('היי שירה, אני רוצה להזמין' + (t ? ' את ' + t : '') + (dateSel.value ? ' (' + dateSel.selectedOptions[0].dataset.label + ')' : '') + '.');
+      return 'https://wa.me/' + form.dataset.phone + '?text=' + encodeURIComponent('היי שמואל ושירה, אני רוצה להזמין' + (t ? ' את ' + t : '') + (dateSel.value ? ' (' + dateSel.selectedOptions[0].dataset.label + ')' : '') + '.');
     };
     var getJson = function (f) { return fetch(base + 'data/' + f, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
     Promise.all([getJson('deals.json'), getJson('tours.json')]).then(function (res) {
@@ -721,7 +721,7 @@
       var send = form.querySelector('.bsend');
       var fail = function () {
         send.disabled = false; send.textContent = 'שליחת ההזמנה';
-        err.innerHTML = 'השליחה לא הצליחה. אפשר לנסות שוב, או <a href="' + waMsg() + '">לכתוב לי ישר בוואטסאפ</a>.';
+        err.innerHTML = 'השליחה לא הצליחה. אפשר לנסות שוב, או <a href="' + waMsg() + '">לכתוב לנו ישר בוואטסאפ</a>.';
         err.hidden = false;
       };
       if (!form.dataset.url) { location.href = waMsg(); return; }
@@ -749,7 +749,7 @@
     var rerr = rv('rerr'), rdest = rv('rdest'), rother = rv('rother-f');
     rdest.addEventListener('change', function () { rother.hidden = rdest.value !== 'אחר'; });
     var rDest = function () { return rdest.value === 'אחר' ? rv('rother').value.trim() : rdest.value; };
-    var rWa = function () { return 'https://wa.me/' + rform.dataset.phone + '?text=' + encodeURIComponent('היי שירה, רציתי לספר איך היה ב' + (rDest() || 'חופשה') + ': ' + rv('rtext').value.trim()); };
+    var rWa = function () { return 'https://wa.me/' + rform.dataset.phone + '?text=' + encodeURIComponent('היי שמואל ושירה, רציתי לספר איך היה ב' + (rDest() || 'חופשה') + ': ' + rv('rtext').value.trim()); };
     rform.addEventListener('submit', function (e) {
       e.preventDefault();
       rerr.hidden = true;
@@ -768,7 +768,7 @@
         send.disabled = false; send.textContent = 'שליחה';
         rerr.innerHTML = '';
         if (msg) rerr.appendChild(document.createTextNode(msg + ' '));
-        rerr.insertAdjacentHTML('beforeend', 'אפשר לנסות שוב, או <a href="' + rWa() + '">לשלוח לי את ההמלצה בוואטסאפ</a>.');
+        rerr.insertAdjacentHTML('beforeend', 'אפשר לנסות שוב, או <a href="' + rWa() + '">לשלוח לנו את ההמלצה בוואטסאפ</a>.');
         rerr.hidden = false;
       };
       send.disabled = true; send.textContent = 'שולח…';
@@ -797,7 +797,7 @@
     var pick = function (name) { var el = tform.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; };
     var tLabel = function (name) { var el = tform.querySelector('input[name="' + name + '"]:checked'); return el ? el.nextElementSibling.textContent : ''; };
     var tWa = function () {
-      return 'https://wa.me/' + tform.dataset.phone + '?text=' + encodeURIComponent('היי שירה, אני רוצה לשמוע על הצטרפות לצוות. ' + tv('tname').value.trim()
+      return 'https://wa.me/' + tform.dataset.phone + '?text=' + encodeURIComponent('היי שמואל ושירה, אני רוצה לשמוע על הצטרפות לצוות. ' + tv('tname').value.trim()
         + ' מ' + tv('tcity').value.trim() + '. מחיר: ' + tLabel('price') + ', שעות בשבוע: ' + tLabel('hours'));
     };
     tform.addEventListener('submit', function (e) {
@@ -822,7 +822,7 @@
         send.disabled = false; send.textContent = 'שליחה';
         terr.innerHTML = '';
         if (msg) terr.appendChild(document.createTextNode(msg + ' '));
-        terr.insertAdjacentHTML('beforeend', 'אפשר לנסות שוב, או <a href="' + tWa() + '">לשלוח לי את הפרטים בוואטסאפ</a>.');
+        terr.insertAdjacentHTML('beforeend', 'אפשר לנסות שוב, או <a href="' + tWa() + '">לשלוח לנו את הפרטים בוואטסאפ</a>.');
         terr.hidden = false;
       };
       send.disabled = true; send.textContent = 'שולח…';
@@ -838,8 +838,8 @@
           track('גיוס-נשלח' + location.search, 'טופס גיוס נשלח');
           tform.hidden = true;
           tv('tdone-p').textContent = res.grade === 'C'
-            ? 'נראה שכרגע זה לא הזמן המתאים, וזה בסדר גמור. שמרתי את הפרטים, ואעדכן אתכם כשייפתח מחזור נוסף.'
-            : 'הפרטים הגיעו אליי. אשלח לכם הודעה בוואטסאפ עם מועד הזום והקישור.';
+            ? 'נראה שכרגע זה לא הזמן המתאים, וזה בסדר גמור. שמרנו את הפרטים, ונעדכן אתכם כשייפתח מחזור נוסף.'
+            : 'הפרטים הגיעו אלינו. אשלח לכם הודעה בוואטסאפ עם מועד הזום והקישור.';
           var done = tv('tdone');
           done.hidden = false; done.focus();
         })
