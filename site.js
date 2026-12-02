@@ -724,7 +724,21 @@
         err.innerHTML = 'השליחה לא הצליחה. אפשר לנסות שוב, או <a href="' + waMsg() + '">לכתוב לנו ישר בוואטסאפ</a>.';
         err.hidden = false;
       };
-      if (!form.dataset.url) { location.href = waMsg(); return; }
+      // בלי שרת להזמנות: כל הפרטים שמולאו עוברים בהודעת הוואטסאפ, כדי שלא יאבדו (2.12.2026)
+      if (!form.dataset.url) {
+        var L = ['היי שמואל ושירה, אני רוצה להזמין' + (payload.item ? ' את ' + payload.item : '') + '.',
+          'תאריך: ' + payload.dateLabel + ' (' + fmtN(payload.price) + ' ₪ לאדם)', 'מספר נוסעים: ' + paxSel.value, '',
+          'איש קשר: ' + payload.name, 'טלפון: ' + payload.phone, 'מייל: ' + payload.email];
+        payload.travelers.forEach(function (t, i) {
+          L.push('', 'נוסע/ת ' + (i + 1) + ': ' + [t.first, t.last].filter(Boolean).join(' '));
+          if (t.passport) L.push('דרכון: ' + t.passport + (t.expiry ? ', בתוקף עד ' + t.expiry : ''));
+          if (t.birth) L.push('תאריך לידה: ' + t.birth);
+        });
+        if (payload.notes) L.push('', 'הערות: ' + payload.notes);
+        L.push('', 'הדיל: ' + payload.url);
+        location.href = 'https://wa.me/' + form.dataset.phone + '?text=' + encodeURIComponent(L.join('\n'));
+        return;
+      }
       send.disabled = true; send.textContent = 'שולח…';
       // text/plain = בקשה פשוטה, בלי preflight, ש-Apps Script מקבל
       fetch(form.dataset.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
