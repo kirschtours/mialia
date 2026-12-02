@@ -754,10 +754,10 @@
       e.preventDefault();
       rerr.hidden = true;
       var phone = rv('rphone').value.replace(/\D/g, '');
-      var bad = !rv('rname').value.trim() ? 'rname' : !rDest() ? (rdest.value === 'אחר' ? 'rother' : 'rdest') : !rv('rmonth').value ? 'rmonth'
+      var bad = !rv('rname').value.trim() ? 'rname' : !rv('rsurname').value.trim() ? 'rsurname' : !rDest() ? (rdest.value === 'אחר' ? 'rother' : 'rdest') : !rv('rmonth').value ? 'rmonth'
         : rv('rtext').value.trim().length < 10 ? 'rtext' : phone.length < 9 ? 'rphone' : !rv('rconsent').checked ? 'rconsent' : '';
       if (bad) {
-        rerr.textContent = { rname: 'חסר שם פרטי.', rdest: 'בחרו יעד.', rother: 'כתבו לאיזה יעד נסעתם.', rmonth: 'בחרו את חודש הנסיעה.', rtext: 'ההמלצה קצרה מדי.', rphone: 'חסר מספר טלפון תקין.', rconsent: 'כדי לפרסם צריך לסמן את תיבת ההסכמה.' }[bad];
+        rerr.textContent = { rname: 'חסר שם פרטי.', rsurname: 'חסר שם משפחה.', rdest: 'בחרו יעד.', rother: 'כתבו לאיזה יעד נסעתם.', rmonth: 'בחרו את חודש הנסיעה.', rtext: 'ההמלצה קצרה מדי.', rphone: 'חסר מספר טלפון תקין.', rconsent: 'כדי לפרסם צריך לסמן את תיבת ההסכמה.' }[bad];
         rerr.hidden = false;
         rv(bad).focus();
         return;
@@ -773,7 +773,7 @@
       };
       send.disabled = true; send.textContent = 'שולח…';
       fetch(rform.dataset.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
-        action: 'review', website: rv('rwebsite').value, name: rv('rname').value.trim(), dest: rDest(),
+        action: 'review', website: rv('rwebsite').value, name: rv('rname').value.trim(), surname: rv('rsurname').value.trim(), dest: rDest(),
         month: rv('ryear').value + '-' + rv('rmonth').value, text: rv('rtext').value.trim(), phone: rv('rphone').value.trim(), consent: rv('rconsent').checked,
       }) })
         .then(function (r) { return r.json(); })
