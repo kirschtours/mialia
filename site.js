@@ -619,7 +619,7 @@
     var fmtN = function (n) { return Number(n).toLocaleString('en-US'); };
     var val = function (fid) { return document.getElementById(fid).value.trim(); }; // לא form.name - זה שם הטופס עצמו
     var escH = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-    var item = null;
+    var item = null, sale = null;
     var waMsg = function () {
       var t = item ? (item.title || item.dest + ' - ' + item.hotel) : '';
       return 'https://wa.me/' + form.dataset.phone + '?text=' + encodeURIComponent('היי שמואל ושירה, אני רוצה להזמין' + (t ? ' את ' + t : '') + (dateSel.value ? ' (' + dateSel.selectedOptions[0].dataset.label + ')' : '') + '.');
@@ -627,6 +627,9 @@
     var getJson = function (f) { return fetch(base + 'data/' + f, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
     Promise.all([getJson('deals.json'), getJson('tours.json')]).then(function (res) {
       var deals = res[0].deals || [], tours = res[1].tours || [];
+      // מבצע (MiaLia, חנוכה 2026): רק כשיש sale בקובץ והשעה בתוך החלון - המחיר בטופס ובגיליון הוא מחיר המבצע
+      var S = res[0].sale, sNow = Date.now();
+      sale = S && sNow >= Date.parse(S.start) && sNow <= Date.parse(S.end) ? S : null;
       item = deals.filter(function (d) { return d.id === id; })[0] || tours.filter(function (t) { return t.id === id; })[0];
       var dates = item ? item.dates.filter(function (x) { return x.o > today; }) : [];
       if (!item || !dates.length) { sum.hidden = true; document.getElementById('bnone').hidden = false; return; }
@@ -639,7 +642,8 @@
         '<a class="go" href="' + base + (isTour ? 'tour/' : 'deal/') + escH(item.id) + '/index.html">חזרה לדיל</a></div>' +
         '<div class="bprice"><small>לאדם בחדר זוגי</small><span id="bprice"></span></div>';
       dateSel.innerHTML = dates.map(function (x) {
-        return '<option value="' + escH(x.o) + '" data-r="' + escH(x.r || '') + '" data-label="' + escH(x.label) + '" data-price="' + escH(x.price) + '">' + escH(x.label) + ' · ' + fmtN(x.price) + ' ₪ לאדם</option>';
+        var sp = sale && x.sale && x.sale < x.price;
+        return '<option value="' + escH(x.o) + '" data-r="' + escH(x.r || '') + '" data-label="' + escH(x.label) + '" data-price="' + escH(sp ? x.sale : x.price) + '"' + (sp ? ' data-reg="' + escH(x.price) + '"' : '') + '>' + escH(x.label) + ' · ' + fmtN(sp ? x.sale : x.price) + ' ₪ לאדם' + (sp ? ' (במקום ' + fmtN(x.price) + ' ₪, ' + escH(sale.label) + ')' : '') + '</option>';
       }).join('');
       var cheapest = dates.reduce(function (a, b) { return b.price < a.price ? b : a; });
       dateSel.value = dates.some(function (x) { return x.o === q.get('o'); }) ? q.get('o') : cheapest.o;
@@ -711,7 +715,8 @@
         id: item.id, item: item.title || item.dest + ' - ' + item.hotel, kind: item.title ? 'tour' : 'deal', dest: item.dest, kosher: !!item.kosher,
         date: opt.value, ret: opt.dataset.r || '', dateLabel: opt.dataset.label, price: +opt.dataset.price,
         url: location.href.split('?')[0].replace(/book\/(index\.html)?$/, '') + (item.title ? 'tour/' : 'deal/') + item.id + '/',
-        name: val('name'), phone: val('phone'), email: val('email'), notes: val('notes'),
+        name: val('name'), phone: val('phone'), email: val('email'),
+        notes: (opt.dataset.reg ? '[' + sale.label + ': ' + sale.hotelPct + '% הנחה על המלון. מחיר רגיל ' + fmtN(opt.dataset.reg) + ' ₪ לאדם] ' : '') + val('notes'),
         travelers: [].map.call(trav.querySelectorAll('.trav'), function (t) {
           var o = {};
           t.querySelectorAll('[data-k]').forEach(function (el) { o[el.dataset.k] = el.value.trim(); });

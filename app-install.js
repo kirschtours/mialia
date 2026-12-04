@@ -20,6 +20,7 @@
   }
   function show() {
     if (shown || (!deferred && !isSafari)) return; shown = true;
+    try { if (sessionStorage.getItem('mialia-pop-shown') === 'sale') return; } catch (e) {} // באותו ביקור כבר קפץ חלון המבצע (sale.js)
     try { sessionStorage.setItem('mialia-pop-shown', '1'); } catch (e) {}
     var el = document.createElement('div');
     el.id = 'app-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'התקנת האפליקציה של MiaLia');
