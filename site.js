@@ -619,7 +619,13 @@
     var fmtN = function (n) { return Number(n).toLocaleString('en-US'); };
     var val = function (fid) { return document.getElementById(fid).value.trim(); }; // לא form.name - זה שם הטופס עצמו
     var escH = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-    var item = null, sale = null;
+    var item = null, sale = null, saleCfg = null, drawDates = null;
+    // מבצע פעיל עכשיו? נבדק בטעינה וגם שוב בשליחה (טופס שנפתח לפני חצות ונשלח אחריה - הבודק 4.12.2026)
+    var saleNow = function () {
+      var S = saleCfg, n = Date.now();
+      if (S && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]sale-preview/.test(location.search)) n = Date.parse(S.start) + 1; // בדיקה מקומית בלבד
+      return S && n >= Date.parse(S.start) && n <= Date.parse(S.end) ? S : null;
+    };
     var waMsg = function () {
       var t = item ? (item.title || item.dest + ' - ' + item.hotel) : '';
       return 'https://wa.me/' + form.dataset.phone + '?text=' + encodeURIComponent('היי שמואל ושירה, אני רוצה להזמין' + (t ? ' את ' + t : '') + (dateSel.value ? ' (' + dateSel.selectedOptions[0].dataset.label + ')' : '') + '.');
@@ -628,8 +634,8 @@
     Promise.all([getJson('deals.json'), getJson('tours.json')]).then(function (res) {
       var deals = res[0].deals || [], tours = res[1].tours || [];
       // מבצע (MiaLia, חנוכה 2026): רק כשיש sale בקובץ והשעה בתוך החלון - המחיר בטופס ובגיליון הוא מחיר המבצע
-      var S = res[0].sale, sNow = Date.now();
-      sale = S && sNow >= Date.parse(S.start) && sNow <= Date.parse(S.end) ? S : null;
+      saleCfg = res[0].sale || null;
+      sale = saleNow();
       item = deals.filter(function (d) { return d.id === id; })[0] || tours.filter(function (t) { return t.id === id; })[0];
       var dates = item ? item.dates.filter(function (x) { return x.o > today; }) : [];
       if (!item || !dates.length) { sum.hidden = true; document.getElementById('bnone').hidden = false; return; }
@@ -641,11 +647,13 @@
         '<div class="meta"><span>' + escH(when) + '</span>' + (isTour ? '<span>טיול מאורגן · ' + escH(item.operator) + '</span>' : '<span>טיסה + מלון ' + escH(item.stars) + '★</span>') + '</div>' +
         '<a class="go" href="' + base + (isTour ? 'tour/' : 'deal/') + escH(item.id) + '/index.html">חזרה לדיל</a></div>' +
         '<div class="bprice"><small>לאדם בחדר זוגי</small><span id="bprice"></span></div>';
-      dateSel.innerHTML = dates.map(function (x) {
+      drawDates = function () { var keep = dateSel.value; dateSel.innerHTML = dates.map(function (x) {
         var sp = sale && x.sale && x.sale < x.price;
         return '<option value="' + escH(x.o) + '" data-r="' + escH(x.r || '') + '" data-label="' + escH(x.label) + '" data-price="' + escH(sp ? x.sale : x.price) + '"' + (sp ? ' data-reg="' + escH(x.price) + '"' : '') + '>' + escH(x.label) + ' · ' + fmtN(sp ? x.sale : x.price) + ' ₪ לאדם' + (sp ? ' (במקום ' + fmtN(x.price) + ' ₪, ' + escH(sale.label) + ')' : '') + '</option>';
-      }).join('');
-      var cheapest = dates.reduce(function (a, b) { return b.price < a.price ? b : a; });
+      }).join(''); if (keep) dateSel.value = keep; };
+      drawDates();
+      var eff = function (x) { return sale && x.sale ? x.sale : x.price; };
+      var cheapest = dates.reduce(function (a, b) { return eff(b) < eff(a) ? b : a; });
       dateSel.value = dates.some(function (x) { return x.o === q.get('o'); }) ? q.get('o') : cheapest.o;
       var showPrice = function () { document.getElementById('bprice').textContent = fmtN(dateSel.selectedOptions[0].dataset.price) + ' ₪'; checkPassports(); };
       dateSel.addEventListener('change', showPrice);
@@ -706,6 +714,14 @@
         err.textContent = 'חסר או לא תקין: ' + names.filter(function (v, i) { return names.indexOf(v) === i; }).join(', ') + '.';
         err.hidden = false;
         bad[0].focus();
+        return;
+      }
+      // המבצע התחיל או נגמר מאז שהטופס נפתח: מעדכנים את המחירים ומבקשים לשלוח שוב, כדי שהלקוח יראה את המחיר הנכון
+      if (!!saleNow() !== !!sale && drawDates) {
+        sale = saleNow(); drawDates();
+        document.getElementById('bprice').textContent = fmtN(dateSel.selectedOptions[0].dataset.price) + ' ₪';
+        err.textContent = sale ? 'המבצע התחיל! המחירים עודכנו למחיר המבצע. אפשר לשלוח שוב.' : 'המבצע הסתיים, והמחירים עודכנו למחיר הרגיל. אפשר לשלוח שוב.';
+        err.hidden = false;
         return;
       }
       err.hidden = true;

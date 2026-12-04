@@ -1708,19 +1708,20 @@ body, button, input, select, textarea { font-family: var(--sans); }
 /* ===== מבצע חנוכה (4.12.2026): 8% על המלון, 6-13.12.2026. html.sale-on רק בתוך החלון (brand.mjs + assets/sale/sale.js) =====
    בלי sale-on רואים רק את המחיר הרגיל, בדיוק כמו קודם. עם sale-on: המחיר הרגיל עם קו, ומחיר המבצע גדול ובולט, ותגית זהב "מבצע חנוכה" */
 .s-now, .sale-tag { display: none; }
-html.sale-on .s-now { display: inline; font-weight: 700; }
+html.sale-on .s-now { display: inline-block; font-weight: 700; }
+html.sale-on .s-reg, html.sale-on .s-now { unicode-bidi: isolate; white-space: nowrap; }
 html.sale-on .s-reg { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--gold); opacity: .62; font-size: .6em; font-weight: 500; margin-inline-end: .35em; white-space: nowrap; }
 html.sale-on .sale-tag { display: inline-flex; align-items: center; gap: 4px; background: var(--gold); color: var(--night); font-weight: 700; }
 html.sale-on .sale-tag .menorah { width: 1.1em; height: 1.1em; }
 html.sale-on .card .tag.drop, html.sale-on .card .over .was, html.sale-on .deal-page .was, html.sale-on .date .p .was { display: none; }
 html.sale-on .date .p .s-now { color: var(--night); }
 html.sale-on .date .p .s-now::after { content: " · מבצע"; font-size: .55em; font-weight: 600; color: #9a7434; }
-html.sale-on.sale-lock body { overflow: hidden; }
+html.sale-on.sale-lock, html.sale-on.sale-lock body { overflow: hidden; }
 
 /* החלון הקופץ של המבצע - חוסם את האתר עד אישור או × */
-#sale-pop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 18px; background: rgba(31, 54, 92, .58); opacity: 0; transition: opacity .3s; direction: rtl; font-family: var(--sans); }
+#sale-pop { position: fixed; inset: 0; z-index: 200; display: flex; overflow-y: auto; overscroll-behavior: contain; padding: 18px; background: rgba(31, 54, 92, .58); opacity: 0; transition: opacity .3s; direction: rtl; font-family: var(--sans); }
 #sale-pop.on { opacity: 1; }
-#sale-pop .sp-card { position: relative; width: 100%; max-width: 400px; background: #fff; color: var(--night); border-radius: 24px; border-top: 6px solid var(--gold); padding: 30px 26px 20px; text-align: center; box-shadow: 0 30px 80px rgba(15, 31, 66, .4); transform: translateY(16px) scale(.97); transition: transform .35s var(--ease); background-image: radial-gradient(circle at 50% 0, var(--sand) 0, rgba(240, 217, 182, 0) 170px); }
+#sale-pop .sp-card { position: relative; margin: auto; width: 100%; max-width: 400px; background: #fff; color: var(--night); border-radius: 24px; border-top: 6px solid var(--gold); padding: 30px 26px 20px; text-align: center; box-shadow: 0 30px 80px rgba(15, 31, 66, .4); transform: translateY(16px) scale(.97); transition: transform .35s var(--ease); background-image: radial-gradient(circle at 50% 0, var(--sand) 0, rgba(240, 217, 182, 0) 170px); }
 #sale-pop.on .sp-card { transform: none; }
 #sale-pop .sp-card.nudge { animation: spNudge .35s; }
 @keyframes spNudge { 30% { transform: scale(1.025); } }
@@ -1731,7 +1732,7 @@ html.sale-on.sale-lock body { overflow: hidden; }
 #sale-pop .sp-k { display: inline-block; font-size: 14px; font-weight: 600; letter-spacing: .03em; color: #8a6a2f; background: rgba(212, 172, 110, .18); border-radius: 999px; padding: 4px 14px; }
 #sale-pop .sp-k bdi { font-family: var(--wordmark); font-weight: 700; }
 #sale-pop h2 { margin: 12px 0 4px; font-size: 30px; line-height: 1.15; font-weight: 700; color: var(--night); }
-#sale-pop h2 b { font-size: 1.6em; color: var(--night); display: block; line-height: 1; letter-spacing: -.02em; }
+#sale-pop h2 b { font-size: 2.5em; color: var(--night); display: block; line-height: 1; letter-spacing: -.02em; }
 #sale-pop .sp-sub { margin: 0 0 14px; font-size: 17px; color: var(--night); }
 #sale-pop .sp-when { margin: 0 0 18px; font-size: 15px; line-height: 1.55; color: var(--muted); background: var(--lav); background: rgba(216, 211, 229, .45); border-radius: 14px; padding: 10px 12px; }
 #sale-pop .sp-when b { color: var(--night); }
