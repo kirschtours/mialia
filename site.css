@@ -1740,3 +1740,7 @@ html.sale-on.sale-lock, html.sale-on.sale-lock body { overflow: hidden; }
 #sale-pop .go:hover { background: var(--lav-hi); }
 #sale-pop .sp-fine { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { #sale-pop, #sale-pop .sp-card { transition: none; } }
+
+/* קישור לביקורות בגוגל ליד "ספרו איך היה" (4.12.2026) */
+.rv-google { display: inline-block; margin: 40px 18px 0 0; color: var(--gold-lo); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.rv-google:hover { color: var(--ink); }
