@@ -1708,6 +1708,13 @@ body, button, input, select, textarea { font-family: var(--sans); }
 /* ===== מבצע חנוכה (4.12.2026): 8% על המלון, 6-13.12.2026. html.sale-on רק בתוך החלון (brand.mjs + assets/sale/sale.js) =====
    בלי sale-on רואים רק את המחיר הרגיל, בדיוק כמו קודם. עם sale-on: המחיר הרגיל עם קו, ומחיר המבצע גדול ובולט, ותגית זהב "מבצע חנוכה" */
 .s-now, .sale-tag { display: none; }
+/* לפני המבצע: פס עליון "מתחיל ב-6.12", רק עם html.sale-soon (brand.mjs) */
+#sale-soon { display: none; }
+html.sale-soon #sale-soon { display: block; position: fixed; top: 0; inset-inline: 0; height: 36px; z-index: 41; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--gold); color: var(--night); text-align: center; font: 500 15px/36px var(--sans); padding: 0 12px; direction: rtl; }
+html.sale-soon header.top { top: 36px; }
+html.sale-soon body { padding-top: 36px; }
+@media (max-width: 560px) { html.sale-soon #sale-soon .ss-more { display: none; } }
+html.sale-soon #sale-soon b { font-weight: 700; }
 html.sale-on .s-now { display: inline-block; font-weight: 700; }
 html.sale-on .s-reg, html.sale-on .s-now { unicode-bidi: isolate; white-space: nowrap; }
 html.sale-on .s-reg { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--gold); opacity: .62; font-size: .6em; font-weight: 500; margin-inline-end: .35em; white-space: nowrap; }
