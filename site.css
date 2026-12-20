@@ -1246,6 +1246,18 @@ details.air-detail[open] > summary { margin-bottom: 12px; }
 .gmore::after { content: '↓'; font-size: 16px; }
 .gmore:hover, .gmore:focus-visible { background: var(--night); color: var(--gold-hi, #fff); }
 
+/* פינת המאמרים באזור 770 (20.12.2026) */
+.art770 h3 { font: 700 21px/1.35 var(--sans); color: var(--night); margin: 26px 0 8px; }
+.art770 .art-list { margin: 0 0 22px; padding-inline-start: 22px; }
+.art770 .art-list li { font-size: 18px; line-height: 1.7; margin-bottom: 8px; color: var(--ink); }
+.art770 .art-table { overflow-x: auto; margin: 0 0 26px; }
+.art770 table { width: 100%; border-collapse: collapse; font-size: 17px; }
+.art770 th, .art770 td { padding: 11px 12px; border-bottom: 1px solid rgba(0, 0, 0, .09); text-align: start; vertical-align: top; line-height: 1.5; }
+.art770 th { width: 32%; color: var(--night); font-weight: 700; white-space: nowrap; }
+.art770 .art-cta { margin-top: 40px; }
+.art770 .art-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px !important; }
+@media (max-width: 600px) { .art770 th { white-space: normal; } .art770 p { font-size: 18px; } }
+
 /* ===== MiaLia - נוסף בסוף site.css רק באתר של MiaLia =====
    29.11.2026 (בקשה: "כל האתר צריך להיות תואם במדויק לסגנון, צבעים, פונטים ומיתוג" של הלוגו):
    הצבעים נדגמו מהפיקסלים של הלוגו (brands/mialia/assets/logo-full-src.jpg):
