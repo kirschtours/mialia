@@ -1,0 +1,26 @@
+/* תוספת לדפים באנגלית (dir=ltr), 20.12.2026. נטען אחרי site.css רק ב-/en/ */
+html[dir=ltr] .btn::before { transform-origin: left; }
+html[dir=ltr] a:hover .arrow { transform: translateX(6px); }
+html[dir=ltr] .hero::after, html[dir=ltr] .deal-hero::after, html[dir=ltr] .p770-hero::after { transform: scaleX(-1); }
+html[dir=ltr] .marquee span { direction: ltr; }
+html[dir=ltr] .bform legend { float: left; }
+html[dir=ltr] .att h3 small, html[dir=ltr] .months th, html[dir=ltr] .months td { text-align: left; }
+html[dir=ltr] .ticker-track { animation-name: ticker-ltr; }
+@keyframes ticker-ltr { to { transform: translateX(-50%); } }
+html[dir=ltr] .ticker.stopped .ticker-stop i { transform: none; }
+.lang-sw { font-weight: 600; }
+html[dir=ltr] body { letter-spacing: 0; }
+/* התפריט באנגלית ארוך יותר: כפתור ☰ כבר מ-1360px (בעברית מ-1000px) */
+@media (max-width: 1360px) {
+  html[lang=en] .top nav { display: none; position: absolute; top: 100%; inset-inline: 0; flex-direction: column; gap: 0; padding: 8px 16px 18px; background: rgba(255, 255, 255, .99); border-bottom: 1px solid var(--line); font-size: 17px; letter-spacing: .02em; max-height: calc(100vh - 68px); overflow-y: auto; }
+  html[lang=en] .top nav a { padding: 14px 4px; border-bottom: 1px solid rgba(200, 169, 106, .15); opacity: 1; }
+  html[lang=en] .top nav a::after { display: none; }
+  html[lang=en] .top.menu-open nav { display: flex; }
+  html[lang=en] .top.menu-open { background: rgba(255, 255, 255, .99); }
+  html[lang=en] .menu-btn { display: flex; margin-inline-start: auto; }
+}
+/* רצועת הקטגוריות בלוגו כתובה בעברית - לא בדפים באנגלית */
+html[lang=en] .brand::after { display: none; }
+/* בעברית הלוגו בצד שמאל (order: 9). באנגלית גם בשמאל - כלומר בהתחלה */
+html[lang=en] .top .wrap > .brand { order: -3; margin-inline-start: 0; margin-inline-end: auto; }
+html[lang=en] #app-pop, html[lang=en] #grp-pop { text-align: left; direction: ltr; }
