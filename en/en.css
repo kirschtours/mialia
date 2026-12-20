@@ -24,3 +24,6 @@ html[lang=en] .brand::after { display: none; }
 /* בעברית הלוגו בצד שמאל (order: 9). באנגלית גם בשמאל - כלומר בהתחלה */
 html[lang=en] .top .wrap > .brand { order: -3; margin-inline-start: 0; margin-inline-end: auto; }
 html[lang=en] #app-pop, html[lang=en] #grp-pop { text-align: left; direction: ltr; }
+/* 20.12.2026 חיים: באנגלית הכל יצא בגופן העגול של הלוגו (האותיות הלטיניות של הגופן המשולב MiaLia הן Comfortaa).
+   כמו בעברית: הטקסט והכותרות ב-Rubik, ורק שם המותג נשאר בגופן הלוגו */
+html[lang=en] body, html[lang=en] h1, html[lang=en] h2, html[lang=en] h3, html[lang=en] h4, html[lang=en] .kicker, html[lang=en] .btn, html[lang=en] .top nav, html[lang=en] input, html[lang=en] select, html[lang=en] textarea, html[lang=en] button { font-family: Rubik, Arial, sans-serif; }
