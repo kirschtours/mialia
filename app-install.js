@@ -147,3 +147,60 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addBtn); else addBtn();
 })();
+
+/* MiaLia - חלון קופץ למבצע ההגרלות (1.1.2027, בקשה של חיים). מופיע רק בין 1.1.2027 ל-30.1.2027, 8 שניות אחרי פתיחת הדף.
+   לא מופיע: באתר באנגלית, באותו ביקור שבו כבר קפץ חלון אחר, 3 ימים אחרי סגירה, ואף פעם אחרי לחיצה על ההשתתפות.
+   הכפתור פותח וואטסאפ לבוט ההגרלה (055-309-3983) עם המילה "הגרלה". העיצוב כאן ולא ב-brand.css, כדי שהכול יימחק יחד בסוף המבצע. */
+(function () {
+  var START = Date.parse('2027-01-01T00:00:00+02:00'), END = Date.parse('2027-01-30T23:59:59+02:00'), now = Date.now();
+  if (now < START || now > END || /^\/en(\/|$)/.test(location.pathname)) return;
+  var KEY = 'mialia-lottery-dismissed', JOINED = 'mialia-lottery-joined';
+  var WA = 'https://wa.me/972553093983?text=' + encodeURIComponent('הגרלה'), TERMS = 'https://mialia.co.il/hagrala/';
+  try {
+    if (localStorage.getItem(JOINED)) return;
+    var t = +localStorage.getItem(KEY); if (t && now - t < 3 * 864e5) return;
+  } catch (e) {}
+  function close(remember) {
+    var el = document.getElementById('lot-pop'); if (el) { el.classList.remove('on'); setTimeout(function () { el.remove(); }, 300); }
+    document.removeEventListener('keydown', key);
+    if (remember) try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+  }
+  function key(e) { if (e.key === 'Escape') close(true); }
+  function show() {
+    if (document.getElementById('app-pop') || document.getElementById('grp-pop')) return;
+    try { sessionStorage.setItem('mialia-pop-shown', 'sale'); } catch (e) {}
+    var el = document.createElement('div');
+    el.id = 'lot-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'מבצע ההגרלות של MiaLia');
+    el.innerHTML = '<style>' +
+      '#lot-pop{position:fixed;z-index:95;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,25,50,.55);opacity:0;transition:opacity .3s}' +
+      '#lot-pop.on{opacity:1}' +
+      '#lot-pop .lp-card{position:relative;width:100%;max-width:400px;background:#fbf6ec;color:#1f365c;border-radius:20px;border:2px solid #d4ac6e;overflow:hidden;text-align:center;font-family:inherit;transform:translateY(14px);transition:transform .3s}' +
+      '#lot-pop.on .lp-card{transform:none}' +
+      '#lot-pop .lp-top{background:#1f365c;color:#fff;padding:22px 18px 18px}' +
+      '#lot-pop .lp-top small{display:block;color:#f0d9b6;font-size:14px;letter-spacing:.5px;margin-bottom:6px}' +
+      '#lot-pop .lp-top b{display:block;font-size:26px;line-height:1.2;font-weight:700}' +
+      '#lot-pop .lp-top b span{color:#e9c88a;white-space:nowrap}' +
+      '#lot-pop .lp-body{padding:16px 20px 18px;display:flex;flex-direction:column;gap:12px}' +
+      '#lot-pop p{margin:0;font-size:16px;line-height:1.5}' +
+      '#lot-pop .lp-ny{font-size:14px;background:#f0e3c8;border-radius:12px;padding:9px 12px}' +
+      '#lot-pop .lp-go{display:block;background:#1f365c;color:#fff;border:2px solid #d4ac6e;border-radius:999px;padding:13px 18px;font-size:17px;font-weight:600;text-decoration:none}' +
+      '#lot-pop .lp-go:hover,#lot-pop .lp-go:focus{background:#2b4877;color:#fff}' +
+      '#lot-pop .lp-fine{font-size:12.5px;color:#5b6477}' +
+      '#lot-pop .lp-fine a{color:#1f365c;text-decoration:underline}' +
+      '#lot-pop .lp-x{position:absolute;top:6px;inset-inline-end:8px;width:40px;height:40px;background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer}' +
+      '@media (prefers-reduced-motion:reduce){#lot-pop,#lot-pop .lp-card{transition:none}}' +
+      '</style><div class="lp-card"><button class="lp-x" type="button" aria-label="סגירה">×</button>' +
+      '<div class="lp-top"><small>מבצע ההגרלות של ינואר</small><b>מעלים סטטוס וזוכים<br>בשובר של <span dir="ltr">$150</span></b></div>' +
+      '<div class="lp-body"><p>משתתפים בחינם, בלי שום חובת רכישה. שולחים לנו "הגרלה" בוואטסאפ ומקבלים את כל הפרטים.</p>' +
+      '<p class="lp-ny"><b>טסים לניו יורק?</b> כל כרטיס שמזמינים אצלנו בינואר נכנס להגרלה על 50% הנחה לטיסה הבאה (עד <span dir="ltr">$500</span>).</p>' +
+      '<a class="lp-go" href="' + WA + '" target="_blank" rel="noopener" data-ev="הגרלה">להשתתפות בוואטסאפ</a>' +
+      '<p class="lp-fine">עד 30.1.2027 · לבני 18 ומעלה · <a href="' + TERMS + '">לתקנון המלא</a></p></div></div>';
+    document.body.appendChild(el);
+    setTimeout(function () { el.classList.add('on'); el.querySelector('.lp-go').focus(); }, 40);
+    el.querySelector('.lp-x').onclick = function () { close(true); };
+    el.onclick = function (e) { if (e.target === el) close(true); };
+    el.querySelector('.lp-go').onclick = function () { try { localStorage.setItem(JOINED, '1'); } catch (e) {} close(false); };
+    document.addEventListener('keydown', key);
+  }
+  setTimeout(show, 8000);
+})();
