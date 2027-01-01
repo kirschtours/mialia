@@ -1258,6 +1258,71 @@ details.air-detail[open] > summary { margin-bottom: 12px; }
 .art770 .art-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px !important; }
 @media (max-width: 600px) { .art770 th { white-space: normal; } .art770 p { font-size: 18px; } }
 
+/* ===== כרטיס הדיל החדש (MiaLia, 1.1.2027) - נוסף ל-site.css רק כש-dealCard דולק ===== */
+.grid > .card.nc { display: flex; flex-direction: column; border: 1px solid var(--line-soft); border-radius: 20px; overflow: hidden; background: #fff; }
+.grid > .card.nc[hidden] { display: none; }
+.grid > .card.nc .ph { display: block; flex: none; aspect-ratio: 16 / 10; border-radius: 0; box-shadow: none; }
+.grid > .card.nc .ph::after { display: none; }
+.grid > .card.nc .tags { top: 12px; inset-inline-start: 12px; gap: 8px; }
+.grid > .card.nc .tag { font-size: 14px; letter-spacing: 0; padding: 4px 12px; }
+.grid > .card.nc .tag[hidden] { display: none; }
+.grid > .card.nc .dots { top: auto; bottom: 12px; inset-inline-start: 0; inset-inline-end: 0; justify-content: center; }
+.grid > .card.nc .dots i { box-shadow: 0 0 3px rgba(31, 54, 92, .6); }
+.grid > .card.nc .body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px 18px 18px; }
+.grid > .card.nc .body > * { margin: 0; }
+.grid > .card.nc .dest { min-height: 0; font-size: 14px; letter-spacing: 0; flex-wrap: wrap; gap: 0 10px; }
+.grid > .card.nc .dest .pub { letter-spacing: 0; color: var(--muted); }
+.grid > .card.nc h3 { display: block; min-height: 2.5em; overflow: visible; font-size: 20px; line-height: 1.25; margin: -6px 0 -8px; }
+.grid > .card.nc h3 a { color: inherit; text-decoration: none; }
+.grid > .card.nc h3 a:hover { text-decoration: underline; }
+.grid > .card.nc .meta { flex-direction: row; font-size: 14px; gap: 2px 12px; }
+.grid > .card.nc .meta .score { font-size: 15px; }
+.nc-pr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; color: var(--night); }
+.nc-pr[hidden], .nc-fl[hidden] { display: none; }
+.nc-pr b { font-size: 32px; line-height: 1; font-weight: 600; white-space: nowrap; }
+.nc-pr small { font-size: 15px; color: var(--muted); white-space: nowrap; }
+.nc-pr .was { font-size: 15px; color: var(--muted); }
+.nc-ds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.nc-d { min-height: 52px; padding: 4px 2px; border: 1px solid #b9bfcb; border-radius: 11px; background: #fff; color: var(--night); font-size: 15px; line-height: 1.3; white-space: nowrap; cursor: pointer; }
+.nc-d > bdi, .nc-d > span { display: block; }
+.nc-d > span { font-size: 13px; color: var(--muted); }
+.nc-d:hover { background: var(--lav-t); }
+.nc-d[aria-pressed=true] { background: var(--night); border-color: var(--night); color: #fff; }
+.nc-d[aria-pressed=true] > span { color: #fff; }
+.nc-d:focus-visible, .nc-go:focus-visible, .grid > .card.nc h3 a:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 2px; }
+.no-js .nc-d { pointer-events: none; }
+.nc-fl { background: var(--sky-t); border-radius: 12px; padding: 10px 13px; font-size: 15px; line-height: 1.55; color: var(--night); }
+.nc-fl span { white-space: nowrap; }
+.nc-fl .nc-air { font-weight: 600; }
+.nc-fl .seats-left { color: #8a1c3a; font-weight: 600; }
+.grid > .card.nc .nc-go { margin-top: auto; justify-content: center; text-align: center; }
+html.sale-on .card.nc .was { display: none; }
+/* בנייד: כרטיס קצר - תמונה קטנה בצד, והתאריכים בשורה אחת שמחליקים (1.1.2027) */
+@media (max-width: 560px) {
+  .grid, .results .grid, .dest-page .dest-grid { grid-template-columns: 1fr; gap: 16px; }
+  .grid > .card.nc { display: grid; grid-template-columns: 37% minmax(0, 1fr); column-gap: 12px; padding: 12px; }
+  .grid > .card.nc .ph { grid-column: 1; grid-row: 1 / 5; aspect-ratio: auto; min-height: 0; border-radius: 12px; }
+  .grid > .card.nc .body { display: contents; }
+  .grid > .card.nc .body > * { grid-column: 2; }
+  .grid > .card.nc .tags { top: 6px; inset-inline-start: 6px; gap: 4px; }
+  .grid > .card.nc .tag { font-size: 12px; padding: 2px 8px; }
+  .grid > .card.nc .dots { bottom: 8px; gap: 3px; }
+  .grid > .card.nc .dest { font-size: 13px; line-height: 1.4; }
+  .grid > .card.nc .body > h3 { min-height: 0; font-size: 18px; margin: 3px 0 5px; }
+  .grid > .card.nc .meta { font-size: 13px; min-height: 0; align-content: start; }
+  .grid > .card.nc .body > .nc-pr { margin-top: 12px; gap: 2px 7px; }
+  .nc-pr b { font-size: 27px; }
+  .nc-pr small, .nc-pr .was { font-size: 14px; }
+  .grid > .card.nc .body > .nc-ds, .grid > .card.nc .body > .nc-out, .grid > .card.nc .body > .nc-go { grid-column: 1 / -1; }
+  .grid > .card.nc .nc-ds { display: flex; gap: 6px; margin: 12px -12px 0; padding: 3px 12px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .nc-ds::-webkit-scrollbar { display: none; }
+  .nc-d { flex: 0 0 auto; min-width: 88px; min-height: 48px; padding: 3px 8px; }
+  .grid > .card.nc .nc-out { margin-top: 8px; }
+  .nc-fl { padding: 7px 12px; font-size: 14px; line-height: 1.5; }
+  .nc-fl .nc-bag, .nc-fl .seats-left { display: inline-block; margin-inline-end: 12px; }
+  .grid > .card.nc .nc-go { margin-top: 10px; min-height: 46px; padding-block: 8px; }
+}
+
 /* ===== MiaLia - נוסף בסוף site.css רק באתר של MiaLia =====
    29.11.2026 (בקשה: "כל האתר צריך להיות תואם במדויק לסגנון, צבעים, פונטים ומיתוג" של הלוגו):
    הצבעים נדגמו מהפיקסלים של הלוגו (brands/mialia/assets/logo-full-src.jpg):

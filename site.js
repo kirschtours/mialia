@@ -882,3 +882,72 @@
     });
   }
 })();
+
+/* כרטיס הדיל החדש - נוסף בסוף site.js רק כש-dealCard דולק. אין כאן טקסט: הכול כתוב בכרטיס, וכאן רק בוחרים איזה תאריך מוצג */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.card.nc'));
+  if (!cards.length) return;
+  var all = function (c, q) { return [].slice.call(c.querySelectorAll(q)); };
+  var root = document.documentElement;
+  var eff = function (b) { return b.dataset.s && root.classList.contains('sale-on') ? +b.dataset.s : +b.dataset.p; };
+  // בנייד התאריכים בשורה שמחליקה: מביאים את התאריך שנבחר לאמצע השורה, בלי להזיז את הדף
+  var center = function (c) {
+    var box = c.querySelector('.nc-ds'), b = box.querySelector('[aria-pressed=true]');
+    if (!b || box.scrollWidth <= box.clientWidth) return;
+    var x = box.getBoundingClientRect(), y = b.getBoundingClientRect();
+    box.scrollLeft += y.left + y.width / 2 - x.left - x.width / 2;
+  };
+  var show = function (c, k) {
+    all(c, '.nc-d').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === k); });
+    all(c, '.nc-pr, .nc-fl').forEach(function (e) { e.hidden = e.dataset.k !== k; });
+    center(c);
+    var drop = c.querySelector('.tag.drop'); // התגית רק כשלתאריך המוצג באמת יש מחיר קודם
+    if (drop) drop.hidden = !c.querySelector('.nc-pr:not([hidden]) .was');
+  };
+  var cheapest = function (bs) { return bs.reduce(function (a, b) { return eff(b) < eff(a) ? b : a; }); };
+  var now = new Date(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' }) + 'T12:00:00Z').getTime();
+  var days = function (o) { return Math.round((new Date(o + 'T12:00:00Z').getTime() - now) / 864e5); };
+  // אותם תנאים כמו בסינון בצד (site.js), אבל על התאריך עצמו: בתוך קבוצה "או", בין קבוצות "וגם"
+  var test = {
+    when: function (b, v) { var n = days(b.dataset.o); return v === 'lm' ? n <= 7 : v === 'month' ? n <= 31 : n > 31; },
+    mon: function (b, v) { return b.dataset.o.slice(0, 7) === v; },
+    nights: function (b, v) { var n = +b.dataset.n; return v === 'short' ? n <= 3 : v === 'mid' ? n >= 4 && n <= 5 : n >= 6; },
+    holiday: function (b, v) { return !b.parentNode.querySelector('[data-h]') || b.dataset.h === v; }
+  };
+  // מציג בכל כרטיס את התאריך הזול שמתאים גם לחיפוש (ncOk, מגיע מ-finder.mjs) וגם לסינון בצד. אין תאריך כזה - המחיר ריק, והכרטיס יורד מהתוצאות
+  var sync = function (scope) {
+    cards.forEach(function (c) {
+      if (scope && !scope.contains(c)) return;
+      var shop = c.closest('.shop'), pick = {};
+      if (shop) all(shop, '.fpanel input[type=checkbox][data-g]:checked').forEach(function (i) { if (test[i.dataset.g]) (pick[i.dataset.g] = pick[i.dataset.g] || []).push(i.value); });
+      var ok = all(c, '.nc-d').filter(function (b) {
+        return (!c.ncOk || c.ncOk.indexOf(b.dataset.k) > -1) && Object.keys(pick).every(function (g) { return pick[g].some(function (v) { return test[g](b, v); }); });
+      });
+      if (!ok.length) { c.dataset.price = ''; return; }
+      var b = cheapest(ok);
+      c.dataset.price = b.dataset.p;
+      show(c, b.dataset.k);
+    });
+  };
+  cards.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      var b = e.target.closest('.nc-d');
+      if (!b) return;
+      c.querySelector('.nc-out').setAttribute('aria-live', 'polite'); // קורא מסך שומע את הטיסה של התאריך שנבחר
+      show(c, b.dataset.k);
+    });
+  });
+  // לפני ש-site.js מסנן: שלב ה-capture רץ קודם
+  document.addEventListener('change', function (e) { if (e.target.matches('.fpanel input[type=checkbox]')) sync(e.target.closest('.shop')); }, true);
+  document.addEventListener('click', function (e) {
+    var shop = e.target.closest('.shop'); if (!shop) return;
+    var tag = e.target.closest('.atag');
+    if (e.target.closest('[data-clear]')) { all(shop, '.fpanel input[type=checkbox]').forEach(function (i) { i.checked = false; }); all(shop, '.card.nc').forEach(function (c) { c.ncOk = null; }); }
+    else if (tag) all(shop, '.fpanel input[type=checkbox]').forEach(function (i) { if (i.dataset.g === tag.dataset.g && i.value === tag.dataset.v) i.checked = false; });
+    else return;
+    sync(shop);
+  }, true);
+  document.querySelectorAll('.card.nc .seats-left[data-sc]').forEach(function (e) { if (!(Date.now() - Date.parse(e.dataset.sc) < 30 * 36e5)) e.remove(); });
+  sync();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function (es) { es.forEach(function (e) { center(e.target.closest('.card')); }); }); cards.forEach(function (c) { ro.observe(c.querySelector('.nc-ds')); }); }
+})();
