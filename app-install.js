@@ -190,7 +190,7 @@
       '#lot-pop .lp-x{position:absolute;top:6px;inset-inline-end:8px;width:40px;height:40px;background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer}' +
       '@media (prefers-reduced-motion:reduce){#lot-pop,#lot-pop .lp-card{transition:none}}' +
       '</style><div class="lp-card"><button class="lp-x" type="button" aria-label="סגירה">×</button>' +
-      '<div class="lp-top"><small>מבצע ההגרלות של ינואר</small><b>מעלים סטטוס וזוכים<br>בשובר של <span dir="ltr">$150</span></b></div>' +
+      '<div class="lp-top"><small>מבצע ההגרלות של ינואר</small><b>מעלים סטטוס ויכולים<br>לזכות בשובר של <span dir="ltr">$150</span></b></div>' +
       '<div class="lp-body"><p>משתתפים בחינם, בלי שום חובת רכישה. שולחים לנו "הגרלה" בוואטסאפ ומקבלים את כל הפרטים.</p>' +
       '<p class="lp-ny"><b>טסים לניו יורק?</b> כל כרטיס שמזמינים אצלנו בינואר נכנס להגרלה על 50% הנחה לטיסה הבאה (עד <span dir="ltr">$500</span>).</p>' +
       '<a class="lp-go" href="' + WA + '" target="_blank" rel="noopener" data-ev="הגרלה">להשתתפות בוואטסאפ</a>' +
